@@ -1,0 +1,80 @@
+---
+import { type Lang, useT } from '../i18n/ui';
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+const layers = [
+  ['top', t('pcb.top'), '#D9923F'],
+  ['bottom', t('pcb.bottom'), '#4CC3FF'],
+  ['silk', t('pcb.silk'), '#E6EDF3'],
+  ['drill', t('pcb.drill'), '#8B98A5'],
+];
+---
+<section class="wrap pcb" data-pcb>
+  <div class="copy">
+    <span class="eyebrow">PCB</span>
+    <h2 class="h2">{t('pcb.title')}</h2>
+    <p class="lead">{t('pcb.lead')} <slot /></p>
+    <div class="toggles" role="group" aria-label="PCB layers">
+      {layers.map(([id, label, color]) => (
+        <button type="button" data-layer={id} aria-pressed="true" style={`--c:${color}`}><span class="sw"></span>{label}</button>
+      ))}
+    </div>
+  </div>
+  <figure class="rv">
+    <div class="board">
+      <svg viewBox="0 0 600 380" role="img" aria-label="PCB">
+        <rect x="10" y="10" width="580" height="360" rx="14" fill="#0F3D2E" stroke="#1E6B50" stroke-width="2" />
+        <g class="ly" data-ly="bottom" fill="none" stroke="#4CC3FF" stroke-opacity=".55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M90 300 H250 V230" /><path d="M120 330 H420 V260" /><path d="M470 320 V200 H520" /><path d="M60 120 V260 H160" />
+        </g>
+        <g class="ly" data-ly="top">
+          <g fill="none" stroke="#D9923F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M92 92 H180 V140 H250" /><path d="M92 112 H160 V170 H250" /><path d="M370 140 H450 V90 H520" /><path d="M370 170 H470 V120 H520" /><path d="M370 200 H430 V250 H520" /><path d="M310 250 V300 H360" />
+          </g>
+          <g fill="#D9923F">
+            <rect x="70" y="84" width="18" height="16" rx="2" /><rect x="70" y="104" width="18" height="16" rx="2" />
+            <rect x="250" y="120" width="120" height="110" rx="4" fill="none" stroke="#D9923F" stroke-width="2" />
+            <rect x="512" y="82" width="22" height="16" rx="2" /><rect x="512" y="112" width="22" height="16" rx="2" /><rect x="512" y="242" width="22" height="16" rx="2" />
+            <rect x="180" y="250" width="16" height="22" rx="2" /><rect x="210" y="250" width="16" height="22" rx="2" /><rect x="350" y="292" width="22" height="16" rx="2" />
+          </g>
+        </g>
+        <g class="ly" data-ly="silk" fill="none" stroke="#E6EDF3" stroke-width="1.5">
+          <rect x="62" y="76" width="34" height="52" /><rect x="242" y="112" width="136" height="126" /><rect x="504" y="74" width="38" height="62" /><rect x="172" y="242" width="62" height="38" />
+          <g fill="#E6EDF3" stroke="none" font-family="JetBrains Mono Variable, monospace" font-size="13">
+            <text x="62" y="70">J1 PULSE</text><text x="300" y="182">U1</text><text x="500" y="68">J2 LCD</text><text x="174" y="300">U2 OPTO</text><text x="344" y="330">R1</text>
+          </g>
+        </g>
+        <g class="ly" data-ly="drill" fill="#080A0C" stroke="#8B98A5" stroke-width="1.5">
+          <circle cx="36" cy="36" r="8" /><circle cx="564" cy="36" r="8" /><circle cx="36" cy="344" r="8" /><circle cx="564" cy="344" r="8" />
+          <circle cx="250" cy="230" r="4" /><circle cx="420" cy="260" r="4" /><circle cx="160" cy="260" r="4" /><circle cx="470" cy="200" r="4" />
+        </g>
+      </svg>
+    </div>
+    <figcaption class="mono dim">{lang === 'tr' ? 'Temsili çizim — gerçek Gerber/SVG katmanlarıyla değiştirilecek.' : 'Illustrative drawing — to be replaced with real Gerber/SVG layers.'}</figcaption>
+  </figure>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-pcb]').forEach((root) => {
+    root.querySelectorAll<HTMLButtonElement>('[data-layer]').forEach((b) => b.addEventListener('click', () => {
+      const on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', String(on));
+      root.querySelector<SVGGElement>(`[data-ly="${b.dataset.layer}"]`)?.classList.toggle('off', !on);
+    }));
+  });
+</script>
+
+<style>
+  .pcb { padding-block: 96px 0; display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: center; }
+  .copy { flex: 1 1 320px; display: flex; flex-direction: column; gap: 14px; }
+  .toggles { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 6px; }
+  button { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 13px; min-height: 40px; padding: 8px 14px; border-radius: 10px; cursor: pointer; background: transparent; color: var(--dim); border: 1px solid var(--line); }
+  button[aria-pressed='true'] { background: var(--card); color: var(--text); border-color: var(--line-3); }
+  .sw { width: 10px; height: 10px; border-radius: 2px; border: 1.5px solid var(--c); }
+  button[aria-pressed='true'] .sw { background: var(--c); }
+  figure { flex: 1 1 520px; max-width: 680px; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .board { border: 1px solid var(--line); border-radius: 16px; background: #080a0c; padding: 24px; }
+  figcaption { font-size: 12px; }
+  .ly { transition: opacity .45s ease; }
+  .ly.off { opacity: 0; }
+</style>

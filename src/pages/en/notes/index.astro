@@ -1,0 +1,8 @@
+---
+import Base from '../../../layouts/Base.astro';
+import NotesList from '../../../components/NotesList.astro';
+import { routes } from '../../../i18n/ui';
+---
+<Base lang="en" title="Bench notes" alt={routes.tr.notes} nav="back">
+  <NotesList lang="en" />
+</Base>

@@ -1,0 +1,31 @@
+---
+import { type Lang, useT } from '../i18n/ui';
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+---
+<footer class="footer">
+  <div class="wrap inner mono">
+    <span>© {new Date().getFullYear()} Yusuf Çakırca</span>
+    <span>{t('footer.weight')}: <span class="text" data-page-weight>— KB</span> · {t('footer.fits')}</span>
+    <span>{t('footer.watchdog')}</span>
+  </div>
+</footer>
+
+<script>
+  // Sayfanın gerçek aktarım boyutunu ölçer (HTML + CSS + JS + font + görseller).
+  const el = document.querySelector<HTMLElement>('[data-page-weight]');
+  const measure = () => {
+    if (!el) return;
+    const entries = [...performance.getEntriesByType('navigation'), ...performance.getEntriesByType('resource')] as PerformanceResourceTiming[];
+    const bytes = entries.reduce((sum, e) => sum + (e.transferSize || e.encodedBodySize || 0), 0);
+    if (bytes > 0) el.textContent = `${Math.round(bytes / 1024)} KB`;
+  };
+  if (document.readyState === 'complete') setTimeout(measure, 300);
+  else addEventListener('load', () => setTimeout(measure, 300));
+</script>
+
+<style>
+  .footer { border-top: 1px solid var(--line); }
+  .inner { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 13px; color: var(--dim); }
+  .text { color: var(--text); }
+</style>

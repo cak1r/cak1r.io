@@ -1,0 +1,61 @@
+---
+import { type Lang, useT } from '../i18n/ui';
+import { SITE } from '../config';
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+
+interface Repo { name: string; description: string | null; language: string | null; stargazers_count: number; pushed_at: string; html_url: string; fork: boolean; private: boolean; archived: boolean }
+
+// Derleme anında GitHub API'den çekilir; ağ yoksa bölüm gizlenir.
+let repos: Repo[] = [];
+try {
+  const res = await fetch(`https://api.github.com/users/${SITE.github}/repos?per_page=100&sort=pushed`, {
+    headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'yusufcakirca.com-build' },
+    signal: AbortSignal.timeout(8000),
+  });
+  if (res.ok) {
+    const all = (await res.json()) as Repo[];
+    repos = all
+      .filter((r) => !r.fork && !r.private && !r.archived && !(SITE.hiddenRepos as readonly string[]).includes(r.name))
+      .slice(0, 6);
+  }
+} catch {
+  repos = [];
+}
+const langColor: Record<string, string> = { C: '#f5a524', 'C++': '#35d4a4', Python: '#4cc3ff', JavaScript: '#e8d44d', TypeScript: '#4c8dff', HTML: '#e5734a', Java: '#c98a4b', Dart: '#3ec6e0' };
+const fmt = new Intl.DateTimeFormat(lang === 'tr' ? 'tr-TR' : 'en-US', { month: 'short', year: 'numeric' });
+---
+{repos.length > 0 && (
+  <section id="github" class="wrap section stack gh">
+    <div class="section-row">
+      <div class="section-head">
+        <span class="eyebrow">{t('gh.eyebrow')}</span>
+        <h2 class="h2">{t('gh.title')}</h2>
+      </div>
+      <span class="mono dim note">{t('gh.note')} · <a href={`https://github.com/${SITE.github}?tab=repositories`} class="accent">{t('gh.all')}</a></span>
+    </div>
+    <div class="grid">
+      {repos.map((r) => (
+        <a href={r.html_url} class="card rv repo" target="_blank" rel="noopener">
+          <span class="mono name">{SITE.github}/{r.name}</span>
+          {r.description && <span class="desc">{r.description}</span>}
+          <span class="mono meta">
+            {r.language && <span><span style={`color:${langColor[r.language] ?? 'var(--dim)'}`}>●</span> {r.language}</span>}
+            {r.stargazers_count > 0 && <span>★ {r.stargazers_count}</span>}
+            <span>{t('gh.updated')} {fmt.format(new Date(r.pushed_at))}</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .gh { gap: 28px; padding-bottom: 24px; }
+  .note { font-size: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 16px; }
+  .repo { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+  .name { font-size: 15px; color: var(--text); }
+  .desc { font-size: 14px; color: var(--muted); line-height: 1.5; flex-grow: 1; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--dim); }
+</style>

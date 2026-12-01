@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import { type Lang, useT, routes } from '../i18n/ui';
+interface Props { lang: Lang; limit?: number; heading?: boolean }
+const { lang, limit, heading = true } = Astro.props;
+const t = useT(lang);
+// Taslaklar yalnızca `npm run dev` sırasında görünür.
+const all = (await getCollection('notes', (n) => import.meta.env.DEV || !n.data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+// İngilizce sayfada önce İngilizce notlar, yoksa Türkçe notlar listelenir.
+const preferred = all.filter((n) => n.data.lang === lang);
+const notes = (preferred.length ? preferred : all).slice(0, limit ?? all.length);
+const fmt = new Intl.DateTimeFormat(lang === 'tr' ? 'tr-TR' : 'en-US', { day: '2-digit', month: 'short', year: 'numeric' });
+---
+<section id="notlar" class="wrap section stack notes">
+  {heading && (
+    <div class="section-row">
+      <div class="section-head">
+        <span class="eyebrow">{t('notes.eyebrow')}</span>
+        <h2 class="h2">{t('notes.title')}</h2>
+      </div>
+      <div class="mono links"><a href="/rss.xml" class="dim">rss.xml</a>{limit && <a href={routes[lang].notes} class="accent">{t('notes.all')}</a>}</div>
+    </div>
+  )}
+  {notes.length === 0 ? <p class="lead">{t('notes.empty')}</p> : (
+    <ul class="list">
+      {notes.map((n) => (
+        <li class="rv">
+          <a href={routes[n.data.lang].note(n.id)}>
+            <span class="mono date">{n.data.code} · {fmt.format(n.data.date)}{n.data.draft && ' · DRAFT'}</span>
+            <span class="title">{n.data.title}</span>
+            <span class="mono tags">{n.data.tags.slice(0, 2).join(' · ')} · {n.data.minutes} {t('notes.min')}{n.data.lang !== lang && ` · ${n.data.lang.toUpperCase()}`}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+</section>
+
+<style>
+  .notes { gap: 36px; }
+  .links { display: flex; gap: 20px; font-size: 14px; }
+  .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .list a { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: baseline; justify-content: space-between; padding: 26px 0; border-bottom: 1px solid var(--line); }
+  .date { font-size: 13px; color: var(--dim); width: 190px; }
+  .title { flex: 1 1 420px; font-family: var(--display); font-size: 24px; }
+  .tags { font-size: 12px; color: var(--muted); }
+</style>

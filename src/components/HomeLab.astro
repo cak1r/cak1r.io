@@ -1,0 +1,67 @@
+---
+import { type Lang, useT } from '../i18n/ui';
+import { SITE } from '../config';
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+const words = JSON.stringify({ online: t('lab.online'), offline: t('lab.offline'), ago: t('lab.ago'), d: t('lab.days') });
+---
+<section class="wrap lab-wrap">
+  <div class="lab rv" data-lab data-endpoint={SITE.labEndpoint} data-words={words}>
+    <div class="about">
+      <span class="mono dim small">{t('lab.title')}{!SITE.labEndpoint && <> · <span class="amber">{t('lab.soon')}</span></>}</span>
+      <span class="desc">{t('lab.desc')}</span>
+    </div>
+    <dl class="mono stats">
+      <div><dt>{t('lab.status')}</dt><dd data-lab-status class="dim">—</dd></div>
+      <div><dt>{t('lab.uptime')}</dt><dd data-lab-uptime>—</dd></div>
+      <div><dt>{t('lab.temp')}</dt><dd data-lab-temp>—</dd></div>
+      <div><dt>{t('lab.beat')}</dt><dd data-lab-beat>—</dd></div>
+    </dl>
+  </div>
+</section>
+
+<script>
+  // ESP32'den gelen JSON: { uptime_s, temp_c, ts } — ts saniye cinsinden unix zamanı.
+  const el = document.querySelector<HTMLElement>('[data-lab]');
+  const url = el?.dataset.endpoint;
+  if (el && url) {
+    const w = JSON.parse(el.dataset.words!);
+    const $ = (k: string) => el.querySelector<HTMLElement>(`[data-lab-${k}]`)!;
+    const pad = (n: number) => String(n).padStart(2, '0');
+    let base = 0, fetchedAt = 0, ts = 0;
+    const paint = () => {
+      const up = base + Math.floor((Date.now() - fetchedAt) / 1000);
+      $('uptime').textContent = `${Math.floor(up / 86400)}${w.d} ${pad(Math.floor(up / 3600) % 24)}:${pad(Math.floor(up / 60) % 60)}:${pad(up % 60)}`;
+      $('beat').textContent = `${Math.max(0, Math.round(Date.now() / 1000 - ts))} ${w.ago}`;
+    };
+    const load = async () => {
+      try {
+        const r = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(5000) });
+        const j = await r.json();
+        base = Number(j.uptime_s) || 0; ts = Number(j.ts) || Date.now() / 1000; fetchedAt = Date.now();
+        $('status').innerHTML = `<span class="pulse">●</span> ${w.online}`;
+        $('status').className = 'accent';
+        $('temp').textContent = typeof j.temp_c === 'number' ? `${j.temp_c.toFixed(1)} °C` : '—';
+        paint();
+      } catch {
+        $('status').textContent = `○ ${w.offline}`;
+        $('status').className = 'dim';
+      }
+    };
+    load();
+    setInterval(paint, 1000);
+    setInterval(load, 30000);
+  }
+</script>
+
+<style>
+  .lab-wrap { padding-bottom: 72px; }
+  .lab { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); padding: 24px 28px; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between; }
+  .about { display: flex; flex-direction: column; gap: 6px; flex: 1 1 320px; }
+  .small { font-size: 12px; }
+  .desc { font-size: 15px; line-height: 1.55; color: var(--muted); }
+  .stats { display: flex; flex-wrap: wrap; gap: 20px 36px; margin: 0; }
+  .stats div { display: flex; flex-direction: column; gap: 4px; }
+  dt { font-size: 11px; color: var(--dim); }
+  dd { margin: 0; font-size: 16px; }
+</style>

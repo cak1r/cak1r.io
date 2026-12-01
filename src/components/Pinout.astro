@@ -1,0 +1,51 @@
+---
+import { type Lang, useT } from '../i18n/ui';
+import { pinsLeft, pinsRight, pick } from '../data/content';
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+const L = pinsLeft.map(([l, on], i) => ({ label: l, on, delay: i * 0.3 }));
+const R = pinsRight.map(([l, on], i) => ({ label: pick(l, lang), on, delay: (i + 4) * 0.3 }));
+---
+<section id="yetenekler" class="wrap section stack skills">
+  <div class="section-head">
+    <span class="eyebrow">{t('skills.eyebrow')}</span>
+    <h2 class="h2">{t('skills.title')}</h2>
+    <p class="lead">{t('skills.lead')}</p>
+  </div>
+  <div class="chip-wrap rv">
+    <ul class="pins left mono">
+      {L.map((p) => <li class:list={{ off: !p.on }}><span>{p.label}</span><i class="lead-line"></i><b class="pad pulse" style={`animation-delay:${p.delay}s`}></b></li>)}
+    </ul>
+    <div class="chip" aria-hidden="true">
+      <span class="pin1"></span>
+      <div class="stack">
+        <span class="mono part">YC-2026 · LQFP-144</span>
+        <span class="name">Yusuf<br />Çakırca</span>
+        <span class="mono accent">C · C++ · Python</span>
+      </div>
+      <span class="mono part">{t('chip.sub')}</span>
+    </div>
+    <ul class="pins right mono">
+      {R.map((p) => <li class:list={{ off: !p.on }}><b class="pad pulse" style={`animation-delay:${p.delay}s`}></b><i class="lead-line"></i><span>{p.label}</span></li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .skills { gap: 48px; }
+  .chip-wrap { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; row-gap: 24px; }
+  .pins { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; font-size: 14px; }
+  .left { align-items: flex-end; }
+  .right { align-items: flex-start; }
+  li { display: flex; align-items: center; gap: 12px; color: var(--text); }
+  li.off { color: var(--dim); }
+  .lead-line { width: 56px; height: 2px; background: var(--line-2); }
+  .pad { width: 14px; height: 14px; border-radius: 3px; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+  li.off .pad { background: none; box-shadow: none; border: 2px dashed var(--amber); }
+  .chip { width: 260px; height: 360px; margin: 0 -2px; border: 1px solid var(--line-2); border-radius: 10px; background: linear-gradient(160deg, #182028, var(--panel)); display: flex; flex-direction: column; justify-content: space-between; padding: 22px; }
+  .chip .stack { gap: 6px; }
+  .pin1 { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--line-3); }
+  .part { font-size: 11.5px; color: var(--faint); }
+  .name { font-family: var(--display); font-size: 30px; font-weight: 700; line-height: 1.1; }
+  @media (max-width: 760px) { .lead-line { width: 24px; } .chip { order: -1; width: 100%; height: auto; gap: 24px; } }
+</style>

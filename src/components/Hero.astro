@@ -1,0 +1,135 @@
+---
+import { type Lang, useT } from '../i18n/ui';
+import { SITE } from '../config';
+import { encode } from '../scripts/signal';
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+const init = encode('Yusuf', 'uart');
+const heads = JSON.stringify({ uart: t('scope.uart'), i2c: t('scope.i2c'), can: t('scope.can'), stuff: t('scope.stuff') });
+const pct = (x: number) => `${((x / 720) * 100).toFixed(2)}%`;
+---
+<section id="ust" class="wrap hero">
+  <div class="copy">
+    <span class="status mono"><span class="dot pulse" aria-hidden="true"></span>{t('hero.status')}</span>
+    <h1>{t('hero.title1')}<span class="accent">{t('hero.title2')}</span><span class="blink accent" aria-hidden="true">▍</span></h1>
+    <p class="lead big">{t('hero.lead')}</p>
+    <div class="ctas">
+      <a href="#projeler" class="btn">{t('hero.cta')}</a>
+      <a href={SITE.cvUrl} class="btn-ghost">{t('hero.cv')}</a>
+    </div>
+    <div class="facts mono">
+      <span><span class="text">{t('hero.f1a')}</span>{t('hero.f1b')}</span>
+      <span><span class="text">{t('hero.f2a')}</span>{t('hero.f2b')}</span>
+      <span>{t('hero.f3a')}<span class="text">{t('hero.f3b')}</span></span>
+    </div>
+  </div>
+
+  <div class="instruments">
+    <div class="scope" data-scope data-heads={heads}>
+      <div class="scope-top">
+        <div class="tabs" role="group" aria-label="Protocol">
+          <button type="button" class="pill" data-proto="uart" aria-pressed="true">UART</button>
+          <button type="button" class="pill" data-proto="i2c" aria-pressed="false">I²C</button>
+          <button type="button" class="pill" data-proto="can" aria-pressed="false">CAN</button>
+        </div>
+        <label class="tx mono">
+          <span class="dim">TX&gt;</span>
+          <input type="text" value="Yusuf" maxlength="12" spellcheck="false" autocomplete="off" aria-label={t('scope.input')} data-scope-input />
+        </label>
+      </div>
+      <div class="scope-head mono" data-scope-head>{t('scope.uart')}</div>
+      <div class="screen">
+        <div class="plot">
+          <div class="labels" data-scope-labels aria-hidden="true">
+            {init.labels.map((l) => <span style={`left:${pct(l.x)}`}><b>{l.top}</b><i>{l.bottom}</i></span>)}
+          </div>
+          <svg viewBox="0 0 720 210" role="img" aria-label={t('scope.aria')}>
+            <path class="draw" pathLength="1000" d={init.p1} fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" data-p1></path>
+            <path class="draw" pathLength="1000" style="animation-delay:.3s" d={init.p2 || 'M0 0'} fill="none" stroke="var(--amber)" stroke-width="2" stroke-opacity=".85" stroke-linejoin="round" data-p2></path>
+          </svg>
+        </div>
+        <div class="scan" aria-hidden="true"></div>
+      </div>
+      <div class="scope-foot mono" data-scope-foot aria-live="polite">{init.foot}</div>
+    </div>
+
+    <div class="boot-log mono" aria-hidden="true">
+      <div class="boot" style="animation-delay:.2s">[0.000] boot: yusufcakirca.com <span class="text">v3.0</span></div>
+      <div class="boot" style="animation-delay:.6s">[0.012] clk: HSE 8MHz → SYSCLK <span class="text">480MHz</span></div>
+      <div class="boot" style="animation-delay:1s">[0.031] rtos: FreeRTOS scheduler <span class="accent">started</span></div>
+      <div class="boot" style="animation-delay:1.4s">[0.048] fdcan1 · eth0 · rs485 ......... <span class="accent">OK</span></div>
+      <div class="boot text" style="animation-delay:1.8s">[0.104] {t('boot.ready')}<span class="blink accent">█</span></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { encode, type Proto } from '../scripts/signal';
+  const root = document.querySelector<HTMLElement>('[data-scope]');
+  if (root) {
+    const heads = JSON.parse(root.dataset.heads!);
+    const input = root.querySelector<HTMLInputElement>('[data-scope-input]')!;
+    const p1 = root.querySelector<SVGPathElement>('[data-p1]')!;
+    const p2 = root.querySelector<SVGPathElement>('[data-p2]')!;
+    const labels = root.querySelector<HTMLElement>('[data-scope-labels]')!;
+    const head = root.querySelector<HTMLElement>('[data-scope-head]')!;
+    const foot = root.querySelector<HTMLElement>('[data-scope-foot]')!;
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-proto]')];
+    let proto: Proto = 'uart';
+
+    const render = () => {
+      const w = encode(input.value, proto, heads.stuff);
+      p1.setAttribute('d', w.p1);
+      p2.setAttribute('d', w.p2 || 'M0 0');
+      for (const p of [p1, p2]) { p.classList.remove('draw'); void p.getBoundingClientRect(); p.classList.add('draw'); }
+      labels.replaceChildren(...w.labels.map((l) => {
+        const s = document.createElement('span');
+        s.style.left = `${((l.x / 720) * 100).toFixed(2)}%`;
+        const b = document.createElement('b'); b.textContent = l.top;
+        const i = document.createElement('i'); i.textContent = l.bottom;
+        s.append(b, i);
+        return s;
+      }));
+      head.textContent = heads[proto];
+      foot.textContent = w.foot;
+    };
+    tabs.forEach((b) => b.addEventListener('click', () => {
+      proto = b.dataset.proto as Proto;
+      tabs.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      render();
+    }));
+    let timer: number | undefined;
+    input.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(render, 120); });
+  }
+</script>
+
+<style>
+  .hero { padding-block: 80px 72px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }
+  .copy { flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+  .status { align-self: flex-start; display: inline-flex; gap: 10px; align-items: center; font-size: 13px; color: var(--muted); border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 8px 14px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+  h1 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(44px, 6vw, 80px); line-height: 1.02; letter-spacing: -0.03em; }
+  .big { font-size: 19px; max-width: 560px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: 13px; color: var(--dim); padding-top: 12px; border-top: 1px solid var(--line); }
+  .text { color: var(--text); }
+  .instruments { flex: 1 1 540px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+  .scope { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); overflow: hidden; }
+  .scope-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  .tabs { display: flex; gap: 6px; }
+  .tx { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+  .tx input { width: 150px; background: var(--bg); border: 1px solid var(--line-2); border-radius: 8px; padding: 8px 10px; color: var(--text); font-family: var(--mono); font-size: 14px; min-height: 36px; }
+  .scope-head, .scope-foot { padding: 7px 16px; font-size: 12px; color: var(--dim); }
+  .scope-head { border-bottom: 1px solid var(--line); }
+  .scope-foot { border-top: 1px solid var(--line); color: var(--muted); overflow-wrap: anywhere; padding-block: 10px; }
+  .screen { position: relative; padding: 10px 12px 14px; background-image: linear-gradient(#18202780 1px, transparent 1px), linear-gradient(90deg, #18202780 1px, transparent 1px); background-size: 36px 30px; }
+  .plot { position: relative; }
+  .labels { position: relative; height: 40px; }
+  .labels :global(span) { position: absolute; top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; font-family: var(--mono); white-space: nowrap; }
+  .labels :global(b) { font-weight: 400; font-size: 14px; color: var(--text); }
+  .labels :global(i) { font-style: normal; font-size: 10.5px; color: var(--accent); }
+  svg { width: 100%; height: auto; }
+  .scan { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--accent); opacity: .3; box-shadow: 0 0 16px var(--accent); }
+  .boot-log { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); padding: 16px 20px; font-size: 13px; line-height: 1.8; color: var(--dim); overflow-x: auto; white-space: nowrap; }
+  @media (max-width: 640px) { .hero { padding-block: 48px; } .labels :global(i) { display: none; } }
+</style>

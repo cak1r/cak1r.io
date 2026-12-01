@@ -1,0 +1,100 @@
+---
+import { type Lang, useT, routes } from '../i18n/ui';
+import { SITE } from '../config';
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+const tr = lang === 'tr';
+const contact = [SITE.email ? `${tr ? 'e-posta' : 'email'}: ${SITE.email}` : '', `github.com/${SITE.github}`, 'linkedin: yusuf-çakırca'].filter(Boolean);
+const cmds: Record<string, string[]> = {
+  help: [tr ? 'komutlar: whoami, projects, skills, cv, contact, github, lang, clear, exit' : 'commands: whoami, projects, skills, cv, contact, github, lang, clear, exit'],
+  whoami: [tr ? 'yusuf çakırca — gömülü yazılım mühendisi, istanbul' : 'yusuf çakırca — embedded software engineer, istanbul', 'esp32 · stm32 · freertos · pcb'],
+  projects: tr
+    ? ['P-01 tekstil performans takip  [pilot: 20 makine]', 'P-02 wi-fi mesh akıllı ev modülleri · P-03 lora saha cihazı', 'P-04 bilgi paneli · P-05 stm32h743 gateway [tezgahta]', 'P-06 nistagmus eğitim modeli · P-07 akıllı şerit metre']
+    : ['P-01 textile performance tracker  [pilot: 20 machines]', 'P-02 wi-fi mesh smart home modules · P-03 lora field device', 'P-04 desk panel · P-05 stm32h743 gateway [on the bench]', 'P-06 nystagmus trainer · P-07 smart measuring tape'],
+  skills: ['uart spi i2c can rs485 lora mqtt ble', 'freertos esp-idf lvgl altium python'],
+  contact,
+};
+const data = JSON.stringify({
+  cmds,
+  cv: SITE.cvUrl,
+  github: `https://github.com/${SITE.github}`,
+  other: lang === 'tr' ? routes.en.home : routes.tr.home,
+  opening: tr ? 'açılıyor:' : 'opening:',
+  notFound: tr ? 'komut bulunamadı:' : 'command not found:',
+  hint: tr ? '— "help" yazın' : '— type "help"',
+  sudo: tr ? 'yetki reddedildi. mülakat davetleri ise her zaman kabul.' : 'permission denied. interview invites, however, are always accepted.',
+});
+---
+<div class="console" role="dialog" aria-modal="false" aria-label={t('console.title')} data-console data-cfg={data} hidden>
+  <div class="bar mono">
+    <span>/dev/ttyUSB0 · 115200</span>
+    <button type="button" data-console-toggle aria-label={t('console.close')}>×</button>
+  </div>
+  <div class="out mono" data-console-out aria-live="polite">
+    <span class="sys">{t('console.hello')}</span>
+  </div>
+  <form class="in mono" data-console-form>
+    <label for="con-in" class="accent">yusuf@yc:~$</label>
+    <input id="con-in" type="text" autocomplete="off" spellcheck="false" />
+  </form>
+</div>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-console]')!;
+  const out = box.querySelector<HTMLElement>('[data-console-out]')!;
+  const form = box.querySelector<HTMLFormElement>('[data-console-form]')!;
+  const input = form.querySelector('input')!;
+  const cfg = JSON.parse(box.dataset.cfg!);
+
+  const toggle = (open = box.hidden) => {
+    box.hidden = !open;
+    if (open) input.focus();
+  };
+  document.querySelectorAll('[data-console-toggle]').forEach((b) => b.addEventListener('click', () => toggle()));
+  addEventListener('keydown', (e) => {
+    const typing = e.target instanceof HTMLElement && (e.target.matches('input, textarea, select') || e.target.isContentEditable);
+    if (e.key === '`' && !typing) { e.preventDefault(); toggle(); }
+    else if (e.key === 'Escape' && !box.hidden) toggle(false);
+  });
+
+  const print = (text: string, cls = 'o') => {
+    const s = document.createElement('span');
+    s.className = cls;
+    s.textContent = text;
+    out.append(s);
+    while (out.childElementCount > 60) out.firstElementChild?.remove();
+    out.scrollTop = out.scrollHeight;
+  };
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const raw = input.value.trim();
+    input.value = '';
+    if (!raw) return;
+    print('$ ' + raw, 'c');
+    const c = raw.toLowerCase();
+    if (c === 'clear') { out.replaceChildren(); return; }
+    if (c === 'exit') { toggle(false); return; }
+    if (c === 'cv') { print(`${cfg.opening} ${cfg.cv}`); window.open(cfg.cv, '_blank'); return; }
+    if (c === 'github') { print(`${cfg.opening} ${cfg.github}`); window.open(cfg.github, '_blank', 'noopener'); return; }
+    if (c === 'lang') { location.href = cfg.other; return; }
+    if (c.startsWith('sudo')) { print(cfg.sudo); return; }
+    const lines: string[] | undefined = cfg.cmds[c];
+    if (lines) lines.forEach((l) => print(l));
+    else print(`${cfg.notFound} ${raw} ${cfg.hint}`);
+  });
+</script>
+
+<style>
+  .console { position: fixed; right: 24px; bottom: 24px; z-index: 20; width: min(520px, calc(100vw - 32px)); border: 1px solid var(--line-2); border-radius: 14px; background: #080a0c; box-shadow: 0 24px 60px rgba(0, 0, 0, .6); overflow: hidden; }
+  .console[hidden] { display: none; }
+  .bar { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px 6px 14px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--dim); }
+  .bar button { background: transparent; border: 0; color: var(--muted); font-size: 18px; cursor: pointer; min-width: 40px; min-height: 40px; }
+  .out { height: 260px; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.55; }
+  .out :global(.c) { color: var(--text); }
+  .out :global(.o) { color: var(--muted); white-space: pre-wrap; }
+  .out :global(.sys), .sys { color: var(--accent); }
+  .in { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--line); font-size: 13px; }
+  .in input { flex: 1; min-width: 0; background: transparent; border: 0; color: var(--text); font: inherit; min-height: 32px; }
+  .in input:focus-visible { outline: none; }
+</style>

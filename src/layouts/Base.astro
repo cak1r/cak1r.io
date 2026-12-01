@@ -1,0 +1,54 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import '@fontsource-variable/space-grotesk';
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Console from '../components/Console.astro';
+import { type Lang, useT } from '../i18n/ui';
+import { SITE } from '../config';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  alt?: string; // diğer dildeki karşılık sayfa
+  nav?: 'full' | 'back';
+  backHref?: string;
+  backLabel?: string;
+}
+const { lang, title, description, alt, nav = 'full', backHref, backLabel } = Astro.props;
+const t = useT(lang);
+const pageTitle = title ? `${title} — ${SITE.name}` : t('meta.title');
+const desc = description ?? t('meta.desc');
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const altUrl = alt ? new URL(alt, Astro.site) : undefined;
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={desc} />
+  <link rel="canonical" href={canonical} />
+  {altUrl && <link rel="alternate" hreflang={lang === 'tr' ? 'en' : 'tr'} href={altUrl} />}
+  <link rel="alternate" hreflang={lang} href={canonical} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="alternate" type="application/rss+xml" title={`${SITE.name} — notlar`} href="/rss.xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={desc} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:locale" content={lang === 'tr' ? 'tr_TR' : 'en_US'} />
+  <meta name="theme-color" content="#0B0E11" />
+</head>
+<body>
+  <a href="#main" class="sr-only">{lang === 'tr' ? 'İçeriğe geç' : 'Skip to content'}</a>
+  <Nav lang={lang} alt={alt} mode={nav} backHref={backHref} backLabel={backLabel} />
+  <main id="main"><slot /></main>
+  <Footer lang={lang} />
+  <Console lang={lang} />
+</body>
+</html>
