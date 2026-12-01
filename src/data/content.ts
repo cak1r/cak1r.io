@@ -29,16 +29,16 @@ export const projects: Project[] = [
       tr: 'Endüstriyel dikiş makinelerinden darbe sinyalini optokuplör izolasyonuyla okuyup operatör verimini canlı gösteren dokunmatik cihaz ve web raporlama altyapısı.',
       en: 'A touchscreen device that reads the pulse signal from industrial sewing machines through optocoupler isolation and shows operator efficiency live, plus the web reporting backend.',
     },
-    tags: [{ tr: 'Kesme tabanlı ölçüm', en: 'Interrupt-based sensing' }, { tr: 'Optokuplör', en: 'Optocoupler' }, { tr: '7" dokunmatik', en: '7" touchscreen' }, { tr: 'Flask API', en: 'Flask API' }, { tr: 'SQL Server', en: 'SQL Server' }],
+    tags: [{ tr: 'ESP32-S3', en: 'ESP32-S3' }, { tr: 'FreeRTOS', en: 'FreeRTOS' }, { tr: 'LVGL', en: 'LVGL' }, { tr: 'Kesme tabanlı ölçüm', en: 'Interrupt-based sensing' }, { tr: 'MQTT · HTTP', en: 'MQTT · HTTP' }, { tr: 'SQL', en: 'SQL' }],
   },
   {
     id: 'role', cats: ['hw', 'fw'], anchor: '#projeler',
-    title: { tr: 'ESP Tabanlı Akıllı Röle', en: 'ESP-Based Smart Relay' },
+    title: { tr: 'Wi-Fi Mesh Akıllı Ev Modülleri', en: 'Wi-Fi Mesh Smart Home Modules' },
     org: { tr: 'Merkotech', en: 'Merkotech' },
     metric: { tr: 'Uçtan uca', en: 'End to end' },
     media: { tr: '[FOTO: PCB üst görünüm]', en: '[PHOTO: PCB top view]' },
-    desc: { tr: 'Şema, PCB yerleşimi, muhafaza ve firmware’i tek başıma geliştirdiğim akıllı röle ürünü.', en: 'A smart relay product where I built the schematic, PCB layout, enclosure and firmware on my own.' },
-    tags: [{ tr: 'ESP32', en: 'ESP32' }, { tr: 'ESP-IDF', en: 'ESP-IDF' }, { tr: 'Altium', en: 'Altium' }, { tr: 'Muhafaza', en: 'Enclosure' }],
+    desc: { tr: 'Röle, termometre ve manyetik kontak modülleri: şema, PCB, muhafaza ve firmware. Yalnızca köprü modül internete çıkıyor; Home Assistant ile entegre.', en: 'Relay, thermometer and magnetic-contact modules: schematic, PCB, enclosure and firmware. Only the bridge module reaches the internet; integrated with Home Assistant.' },
+    tags: [{ tr: 'ESP32', en: 'ESP32' }, { tr: 'Wi-Fi mesh', en: 'Wi-Fi mesh' }, { tr: 'MQTT', en: 'MQTT' }, { tr: 'Home Assistant', en: 'Home Assistant' }, { tr: 'Altium', en: 'Altium' }],
   },
   {
     id: 'lora', cats: ['hw'], anchor: '#projeler',
@@ -46,8 +46,8 @@ export const projects: Project[] = [
     org: { tr: 'FatigPro · TÜBİTAK 2247-C STAR', en: 'FatigPro · TÜBİTAK 2247-C STAR' },
     metric: { tr: 'TÜBİTAK', en: 'TÜBİTAK' },
     media: { tr: '[FOTO: LoRa kartı + kutu]', en: '[PHOTO: LoRa board + enclosure]' },
-    desc: { tr: 'Stajyer araştırmacı olarak LoRa cihazının şemasını, PCB yerleşimini ve muhafazasını baştan sona tasarladım.', en: 'As an intern researcher I designed the LoRa device’s schematic, PCB layout and enclosure from scratch.' },
-    tags: [{ tr: 'LoRa', en: 'LoRa' }, { tr: 'Şema', en: 'Schematic' }, { tr: 'PCB', en: 'PCB' }, { tr: 'Muhafaza', en: 'Enclosure' }],
+    desc: { tr: 'Yorulma sensörü verisini okuyup LoRa ile köprü düğümde toplayan, oradan kök düğüme ileten sistem; veri toplama kartını tasarladım.', en: 'A system that reads fatigue-sensor data and collects it at a bridge node over LoRa before forwarding it to the root node; I designed the acquisition board.' },
+    tags: [{ tr: 'LoRa', en: 'LoRa' }, { tr: 'ESP32', en: 'ESP32' }, { tr: 'PCB', en: 'PCB' }, { tr: 'Altium', en: 'Altium' }],
   },
   {
     id: 'panel', cats: ['fw', 'sys'], repo: 'https://github.com/cak1r/desk-panel',
@@ -68,10 +68,19 @@ export const projects: Project[] = [
     tags: [{ tr: 'STM32H7', en: 'STM32H7' }, { tr: 'FDCAN', en: 'FDCAN' }, { tr: 'lwIP', en: 'lwIP' }, { tr: 'Modbus RTU', en: 'Modbus RTU' }, { tr: 'FreeRTOS', en: 'FreeRTOS' }],
   },
   {
+    id: 'nistagmus', cats: ['hw', 'fw'], anchor: '#projeler',
+    title: { tr: 'Nistagmus Eğitim Modeli', en: 'Nystagmus Trainer' },
+    org: { tr: 'Lisans projesi', en: 'Undergraduate project' },
+    metric: { tr: 'Tıp eğitimi', en: 'Medical training' },
+    media: { tr: '[FOTO: model]', en: '[PHOTO: model]' },
+    desc: { tr: 'Vertigo alanında uzmanlaşan hekimlerin eğitimi için 3B fiziksel model; nistagmus hareketleri mikro servolarla canlandırılıyor, ESP32 tabanlı sistem doğru manevrayı belirlemeye yardım ediyor.', en: 'A 3D physical model for training vertigo specialists; nystagmus movements are simulated with micro servos and an ESP32-based system helps choose the right maneuver.' },
+    tags: [{ tr: 'ESP32', en: 'ESP32' }, { tr: 'Mikro servo', en: 'Micro servo' }, { tr: 'Fusion 360', en: 'Fusion 360' }, { tr: '3B modelleme', en: '3D modeling' }],
+  },
+  {
     id: 'metre', cats: ['hw', 'fw'], anchor: '#projeler',
     title: { tr: 'Akıllı Şerit Metre', en: 'Smart Measuring Tape' },
     org: { tr: 'Kişisel proje', en: 'Personal project' },
-    metric: { tr: '[DURUM]', en: '[STATUS]' },
+    metric: { tr: '', en: '' },
     media: { tr: '[FOTO: prototip]', en: '[PHOTO: prototype]' },
     desc: { tr: 'Enkoder seçimi ve çok turlu ölçüm mimarisiyle dijital mezura prototipi.', en: 'A digital tape measure prototype built around encoder selection and a multi-turn measurement architecture.' },
     tags: [{ tr: 'Enkoder', en: 'Encoder' }, { tr: 'Çok turlu sayım', en: 'Multi-turn counting' }, { tr: 'Düşük güç', en: 'Low power' }],
@@ -80,23 +89,23 @@ export const projects: Project[] = [
 
 export const experience = [
   {
-    hash: 'a1f3c2e', head: true, dates: '[TARİH] – [TARİH]',
+    hash: 'a1f3c2e', head: true, dates: '2025.08 – 2026.03',
     role: { tr: 'Gömülü Yazılım Mühendisi', en: 'Embedded Software Engineer' }, org: 'Dinamik Teknoloji',
-    desc: { tr: 'Tekstil performans takip sistemi: optokuplör izolasyonlu darbe okuma, 7" dokunmatik operatör arayüzü, Flask API ve SQL Server; 20 makinede pilot.', en: 'Textile performance tracking system: optocoupler-isolated pulse sensing, a 7" touchscreen operator UI, Flask API and SQL Server; piloted on 20 machines.' },
+    desc: { tr: 'ESP32-S3 tabanlı 7" ekran modülünde makinelerden gelen darbe sinyallerinin gerçek zamanlı sayımı; API üzerinden verimlilik, üretim adedi ve hata oranı analizi, LVGL arayüzü. 20 makinede pilot.', en: 'Real-time counting of machine pulse signals on an ESP32-S3-based 7" display module; productivity, output and error-rate analysis over an API, LVGL UI. Piloted on 20 machines.' },
   },
   {
-    hash: '7b2e9d1', dates: '[TARİH] – [TARİH]',
+    hash: '7b2e9d1', dates: '2024.01 – 2025.08',
     role: { tr: 'Gömülü Yazılım Mühendisi', en: 'Embedded Software Engineer' }, org: 'Merkotech',
-    desc: { tr: 'ESP tabanlı akıllı röle: şema, PCB yerleşimi, muhafaza ve firmware’in tamamı.', en: 'ESP-based smart relay: schematic, PCB layout, enclosure and all of the firmware.' },
+    desc: { tr: 'Akıllı ev için Wi-Fi mesh ağında çalışan röle, termometre ve manyetik kontak modüllerinin PCB’si ve gömülü yazılımı; yalnızca köprü modülün internete çıktığı mesh mimarisi ve Home Assistant entegrasyonu.', en: 'PCBs and firmware for relay, thermometer and magnetic-contact modules on a Wi-Fi mesh network for smart homes; a mesh architecture where only the bridge module reaches the internet, plus Home Assistant integration.' },
   },
   {
-    hash: '3c8a0f4', dates: '[TARİH] – [TARİH]',
+    hash: '3c8a0f4', dates: '2023.02 – 2023.08',
     role: { tr: 'Stajyer Araştırmacı', en: 'Intern Researcher' }, org: 'FatigPro · TÜBİTAK 2247-C STAR',
-    desc: { tr: 'LoRa tabanlı cihazın şeması, PCB yerleşimi ve muhafaza tasarımı baştan sona.', en: 'LoRa device: schematic, PCB layout and enclosure design from scratch.' },
+    desc: { tr: 'TÜBİTAK 2247-C projesinde yorulma sensörü verisinin okunması, LoRa ile köprü düğümde toplanıp kök düğüme iletilmesi; sensör verisi toplayan kartın tasarımı, prototip ve testler.', en: 'TÜBİTAK 2247-C project: reading fatigue-sensor data, collecting it at a bridge node over LoRa and forwarding it to the root node; designed the data-acquisition board, supported prototyping and tests.' },
   },
   {
-    hash: '0000001', tag: { tr: 'askerlik-tamamlandı', en: 'military-service-done' }, dates: '[YIL]',
-    role: { tr: 'Bilgisayar Mühendisliği', en: 'Computer Engineering' }, org: '[ÜNİVERSİTE]',
+    hash: '0000001', tag: { tr: 'askerlik-tamamlandı', en: 'military-service-done' }, dates: '2020 – 2024',
+    role: { tr: 'Bilgisayar Mühendisliği', en: 'Computer Engineering' }, org: 'İstanbul Sabahattin Zaim Üniversitesi',
   },
 ];
 
@@ -122,22 +131,14 @@ export type UseCat = 'board' | 'periph' | 'meas' | 'bench' | 'sw';
 export const uses: { ref: string; name: string; cat: UseCat; why: L }[] = [
   { ref: 'U1', name: 'NUCLEO-H743ZI2', cat: 'board', why: { tr: 'FDCAN (CAN-FD) ve Ethernet bir arada; gateway ve uçuş kontrol bilgisayarı projesinin ana kartı.', en: 'FDCAN (CAN-FD) and Ethernet on one board; the main board for the gateway and flight computer project.' } },
   { ref: 'U2', name: 'Waveshare ESP32-S3-Touch-LCD-7', cat: 'board', why: { tr: '800×480 RGB panel; masaüstü bilgi panelinde LVGL v9 ve özel RGB sürücüsüyle.', en: '800×480 RGB panel; runs the desk panel with LVGL v9 and a custom RGB driver.' } },
-  { ref: 'U3', name: '[DİĞER KART]', cat: 'board', why: { tr: '[neden]', en: '[why]' } },
   { ref: 'U4', name: 'SN65HVD230', cat: 'periph', why: { tr: '3,3 V CAN transceiver; STM32 ile doğrudan uyumlu.', en: '3.3 V CAN transceiver; talks directly to the STM32.' } },
   { ref: 'R1', name: '120 Ω', cat: 'periph', why: { tr: 'CAN hattının iki ucunda yansımayı önleyen sonlandırma.', en: 'Termination at both ends of the CAN bus to stop reflections.' } },
-  { ref: 'U5', name: '[RS485 DÖNÜŞTÜRÜCÜ]', cat: 'periph', why: { tr: 'Modbus RTU testleri için.', en: 'For Modbus RTU testing.' } },
-  { ref: 'TP1', name: '[OSİLOSKOP]', cat: 'meas', why: { tr: '[neden]', en: '[why]' } },
-  { ref: 'TP2', name: '[LOJİK ANALİZÖR]', cat: 'meas', why: { tr: 'UART, I²C ve CAN çerçevelerini çözmek için.', en: 'For decoding UART, I²C and CAN frames.' } },
-  { ref: 'TP3', name: '[MULTİMETRE]', cat: 'meas', why: { tr: '[neden]', en: '[why]' } },
-  { ref: 'PS1', name: '[LABORATUVAR GÜÇ KAYNAĞI]', cat: 'meas', why: { tr: '[neden]', en: '[why]' } },
-  { ref: 'T1', name: '[LEHİM İSTASYONU]', cat: 'bench', why: { tr: '[neden]', en: '[why]' } },
   { ref: 'SW1', name: 'Altium Designer', cat: 'sw', why: { tr: 'Şema ve PCB yerleşimi; akıllı röle ve LoRa kartları burada çizildi.', en: 'Schematics and PCB layout; the smart relay and LoRa boards were drawn here.' } },
   { ref: 'SW2', name: 'ESP-IDF + FreeRTOS', cat: 'sw', why: { tr: 'ESP32 tarafının çatısı; görev, kuyruk ve sürücü katmanı.', en: 'The ESP32 framework; tasks, queues and the driver layer.' } },
   { ref: 'SW3', name: 'LVGL v9', cat: 'sw', why: { tr: 'Dokunmatik gömülü arayüzler için.', en: 'For embedded touch UIs.' } },
   { ref: 'SW4', name: 'SocketCAN · vcan · socat', cat: 'sw', why: { tr: 'Kart gelmeden CAN ve Modbus RTU geliştirmek için (Faz 0).', en: 'Developing CAN and Modbus RTU before the board arrives (Phase 0).' } },
   { ref: 'SW5', name: 'Python · Flask', cat: 'sw', why: { tr: 'PC yardımcı servisleri, API ve test araçları.', en: 'PC companion services, APIs and test tools.' } },
   { ref: 'SW6', name: 'Claude Code', cat: 'sw', why: { tr: 'Firmware projelerinde CLAUDE.md ile kalıcı bağlamlı yardımcı.', en: 'A coding assistant with persistent context via CLAUDE.md in firmware projects.' } },
-  { ref: 'SW7', name: '[EDİTÖR / IDE]', cat: 'sw', why: { tr: '[neden]', en: '[why]' } },
 ];
 
 export const pick = <T extends L | string>(v: T, lang: 'tr' | 'en'): string => (typeof v === 'string' ? v : v[lang]);

@@ -29,12 +29,13 @@ npm run build    # dist/ klasörüne üretim çıktısı
 ## Yayından önce doldurulacaklar
 
 - [x] `src/config.ts` → `email`
-- [ ] `public/cv.pdf` → CV dosyası (menüdeki "CV indir" ve konsoldaki `cv` buna bakar)
-- [ ] `src/data/content.ts` → deneyim tarihleri `[TARİH]`, `[YIL]`, `[ÜNİVERSİTE]`; şerit metre `[DURUM]`; tezgahtaki `[OSİLOSKOP]` vb.
+- [x] `public/cv.pdf` → CV dosyası
+- [x] `src/data/content.ts` → deneyim tarihleri ve üniversite (CV'den)
+- [ ] Tezgahım'a ölçüm aletlerin (osiloskop, lojik analizör, lehim istasyonu…) — `uses` listesine satır ekle
 - [ ] Proje görselleri → `public/img/` altına koy, `content.ts`'te ilgili projeye `image: '/img/...'` ekle
-- [ ] `src/content/projects/tekstil-performans-takip.md` → `[ROLÜN]`, problem, öğrendiklerin, `[METRİK]`; video için `hero: '/media/sayac.webm'`
+- [ ] `src/content/projects/tekstil-performans-takip.md` → video/görsel için `hero: '/media/sayac.webm'`; istersen problem ve öğrendiklerin bölümleri
 - [ ] `src/content/notes/optokuplor-darbe-okuma.md` → köşeli parantezli paragraflar, sonra `draft: false`
-- [ ] PCB görüntüleyici şu an temsili çizim; gerçek Gerber/SVG katmanlarıyla `src/components/PcbViewer.astro` güncellenecek
+- [ ] PCB görüntüleyici (`src/components/PcbViewer.astro`) şu an temsili çizimle kapalı (`pcb: false`); gerçek Gerber/SVG katmanları eklenince açılacak
 
 ## Ev laboratuvarı paneli
 

@@ -1,41 +1,31 @@
 ---
 title: 'Dikiş makinesinin darbesinden canlı verim raporuna'
-eyebrow: '// vaka çalışması · Dinamik Teknoloji'
-lead: 'Endüstriyel dikiş makinelerine takılan, darbe sinyalini izole edip sayan ve operatör verimini anlık gösteren dokunmatik cihaz; arkasında Flask API ve SQL Server ile web raporlama.'
+eyebrow: '// vaka çalışması · Dinamik Teknoloji · 2025–2026'
+lead: 'Endüstriyel dikiş makinelerine takılan, darbe sinyalini gerçek zamanlı sayan ve operatör verimini 7" ekranda anlık gösteren ESP32-S3 tabanlı cihaz; arkasında API ve SQL ile raporlama.'
 lang: tr
 meta:
-  role: '[ROLÜN — ör. firmware + backend]'
-  hardware: 'Waveshare 7" dokunmatik LCD, optokuplör izolasyon devresi'
-  software: 'Kesme tabanlı darbe sayımı, Python Flask, SQL Server'
+  role: 'Firmware, LVGL arayüzü ve API entegrasyonu'
+  hardware: 'ESP32-S3 tabanlı 7" dokunmatik ekran modülü, optokuplör izolasyonu'
+  software: 'C++, FreeRTOS, ESP-IDF, LVGL, MQTT/HTTP, SQL'
   scale: '20 makinede pilot → 1000 makine hedefi'
-# hero: '/media/sayac.webm'   # public/media/ altına koyduğunda bu satırı aç
-heroPlaceholder: '[VİDEO: makineye monte edilmiş cihaz · 6 sn sessiz döngü]'
+# hero: '/media/sayac.webm'   # public/media/ altına video ya da görsel koyduğunda bu satırı aç
 architecture:
   - { layer: 'SAHA', title: 'Dikiş makinesi', sub: 'Darbe çıkışı' }
   - { layer: 'DONANIM', title: 'Optokuplör', sub: 'Galvanik izolasyon' }
-  - { layer: 'FIRMWARE', title: 'Kesme (ISR)', sub: 'Darbe sayımı' }
-  - { layer: 'ARAYÜZ', title: '7" dokunmatik', sub: 'Giriş · operasyon · Verim %' }
-  - { layer: 'BACKEND', title: 'Flask API', sub: 'Veri toplama' }
-  - { layer: 'VERİ', title: 'SQL Server', sub: 'Kayıt ve sorgu' }
+  - { layer: 'FIRMWARE', title: 'ESP32-S3', sub: 'Gerçek zamanlı sayım' }
+  - { layer: 'ARAYÜZ', title: '7" LVGL ekran', sub: 'Giriş · operasyon · Verim %' }
+  - { layer: 'BAĞLANTI', title: 'API', sub: 'MQTT / HTTP' }
+  - { layer: 'VERİ', title: 'SQL', sub: 'Kayıt ve analiz' }
   - { layer: 'WEB', title: 'Canlı rapor', sub: 'İzleme ve raporlama' }
-pcb: true
+pcb: false
 results:
   - { value: '20', label: 'makinede pilot kurulum' }
   - { value: '1000', label: 'makinelik ölçek hedefi için tasarlanan mimari' }
-  - { value: '[METRİK]', label: '[ör. darbe kaçırma oranı, veri gecikmesi]' }
 next: { title: 'Diğer projeler', href: '/#projeler' }
 ---
 
-## Problem
+## Ne yaptım
 
-[Bu cihazdan önce verim nasıl ölçülüyordu, ne eksikti? 2–3 cümle.]
-
-## Yaklaşım
-
-Makinenin darbe çıkışı optokuplörle MCU'dan galvanik olarak ayrıldı ve her darbe kesmeyle yakalandı. Operatör ekranda giriş yapıp operasyonunu seçiyor, verim yüzdesini canlı görüyor; veriler API üzerinden web tarafına akıyor.
-
-## Öğrendiklerim
-
-- [Saha gürültüsü ve izolasyonla ilgili ders]
-- [20'den 1000 makineye ölçeklemede değişen şey]
-- [Operatör geri bildirimiyle arayüzde yapılan değişiklik]
+- Makinelerden gelen darbe sinyallerini ESP32-S3 tabanlı ekran modülünde gerçek zamanlı saydım; sinyal MCU'ya optokuplör üzerinden izole edilerek bağlanıyor.
+- API üzerinden gelen parametrelerle kullanıcı verimliliği, üretim adedi ve hata oranını analiz ettim.
+- Sonuçları 7 inç LCD üzerinde LVGL ile görselleştirdim; operatör giriş yapıp operasyonunu seçiyor ve verimini anlık izleyebiliyor.

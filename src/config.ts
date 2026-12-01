@@ -6,7 +6,7 @@ export const SITE = {
   email: 'yusufcakircadev@gmail.com', // boş bırakılırsa e-posta butonu gizlenir
   cvUrl: '/cv.pdf', // public/cv.pdf olarak ekle
   github: 'cak1r',
-  linkedin: 'https://www.linkedin.com/in/yusuf-%C3%A7ak%C4%B1rca-0ab8a9195/',
+  linkedin: 'https://www.linkedin.com/in/yusufcakirca',
   // Ev laboratuvarı paneli: ESP32'nin Cloudflare Tunnel arkasındaki JSON adresi.
   // Beklenen biçim: { "uptime_s": 12345, "temp_c": 23.4, "ts": 1733040000 }
   // Boş bırakılırsa panel "yakında" durumunda görünür, sahte veri göstermez.

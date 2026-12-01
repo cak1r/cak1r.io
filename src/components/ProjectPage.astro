@@ -24,13 +24,13 @@ const isVideo = d.hero?.match(/\.(mp4|webm)$/i);
     </dl>
   </section>
 
-  <section class="wrap">
-    <div class="hero-media grid-bg">
-      {d.hero
-        ? (isVideo ? <video src={d.hero} autoplay muted loop playsinline></video> : <img src={d.hero} alt="" />)
-        : <span class="mono faint">{d.heroPlaceholder}</span>}
-    </div>
-  </section>
+  {d.hero && (
+    <section class="wrap">
+      <div class="hero-media grid-bg">
+        {isVideo ? <video src={d.hero} autoplay muted loop playsinline></video> : <img src={d.hero} alt="" />}
+      </div>
+    </section>
+  )}
 
   <section class="wrap body">
     <div class="prose"><Content /></div>
