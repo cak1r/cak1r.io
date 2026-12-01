@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from './Hero.astro';
+import Ticker from './Ticker.astro';
+import Projects from './Projects.astro';
+import Experience from './Experience.astro';
+import Pinout from './Pinout.astro';
+import Roadmap from './Roadmap.astro';
+import GitHubRepos from './GitHubRepos.astro';
+import NotesList from './NotesList.astro';
+import Contact from './Contact.astro';
+import HomeLab from './HomeLab.astro';
+import { type Lang, routes } from '../i18n/ui';
+const { lang } = Astro.props as { lang: Lang };
+---
+<Base lang={lang} alt={lang === 'tr' ? routes.en.home : routes.tr.home}>
+  <Hero lang={lang} />
+  <Ticker />
+  <Projects lang={lang} />
+  <Experience lang={lang} />
+  <Pinout lang={lang} />
+  <Roadmap lang={lang} />
+  <GitHubRepos lang={lang} />
+  <NotesList lang={lang} limit={3} />
+  <Contact lang={lang} />
+  <HomeLab lang={lang} />
+</Base>

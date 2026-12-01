@@ -1,0 +1,49 @@
+---
+import { type Lang, useT, routes } from '../i18n/ui';
+interface Props { lang: Lang; alt?: string; mode: 'full' | 'back'; backHref?: string; backLabel?: string }
+const { lang, alt, mode, backHref, backLabel } = Astro.props;
+const t = useT(lang);
+const home = routes[lang].home;
+const altHref = alt ?? (lang === 'tr' ? routes.en.home : routes.tr.home);
+---
+<header class="nav">
+  <nav class="wrap nav-inner" aria-label={lang === 'tr' ? 'Ana menü' : 'Main menu'}>
+    <a href={home} class="logo mono">yusuf<span class="accent">@</span>cakirca<span class="blink accent" aria-hidden="true">_</span></a>
+    <div class="links">
+      {mode === 'full' ? (
+        <>
+          <a href={`${home}#projeler`}>{t('nav.projects')}</a>
+          <a href={`${home}#deneyim`}>{t('nav.experience')}</a>
+          <a href={`${home}#yetenekler`}>{t('nav.skills')}</a>
+          <a href={routes[lang].notes}>{t('nav.notes')}</a>
+          <a href={routes[lang].bench}>{t('nav.bench')}</a>
+          <a href={`${home}#iletisim`}>{t('nav.contact')}</a>
+        </>
+      ) : (
+        <a href={backHref ?? home} class="mono">{backLabel ?? t('back.home')}</a>
+      )}
+      <button type="button" class="console-btn mono accent" data-console-toggle aria-keyshortcuts="`">&gt;_ {t('nav.console')}</button>
+      <span class="lang mono">
+        {lang === 'tr'
+          ? <><span aria-current="true">TR</span> <a href={altHref} hreflang="en" lang="en">/ EN</a></>
+          : <><a href={altHref} hreflang="tr" lang="tr">TR /</a> <span aria-current="true">EN</span></>}
+      </span>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .nav { position: sticky; top: 0; z-index: 10; background: rgba(11, 14, 17, .85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .nav-inner { padding-block: 14px; display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; justify-content: space-between; }
+  .logo { font-weight: 600; font-size: 18px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; font-size: 15px; }
+  .links > a { color: var(--muted); }
+  .links > a:hover { color: var(--accent); }
+  .console-btn { font-size: 13px; background: transparent; border: 1px solid var(--line-2); border-radius: 8px; padding: 6px 12px; cursor: pointer; min-height: 36px; }
+  .lang { font-size: 13px; border: 1px solid var(--line-2); border-radius: 999px; padding: 6px 12px; }
+  .lang a { color: var(--dim); }
+  @media (max-width: 860px) {
+    .links { width: 100%; flex-wrap: nowrap; overflow-x: auto; gap: 18px; padding-bottom: 2px; scrollbar-width: none; font-size: 14px; }
+    .links > * { flex-shrink: 0; }
+  }
+</style>

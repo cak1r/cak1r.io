@@ -1,0 +1,48 @@
+---
+import { type Lang, useT } from '../i18n/ui';
+import { experience, pick } from '../data/content';
+import { SITE } from '../config';
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+---
+<section id="deneyim" class="wrap section exp">
+  <div class="intro section-head">
+    <span class="eyebrow">{t('exp.eyebrow')}</span>
+    <h2 class="h2">{t('exp.title')}</h2>
+    <p class="lead">{t('exp.lead')}</p>
+    <a href={SITE.cvUrl} class="mono accent cv">{t('exp.cv')}</a>
+  </div>
+  <ol class="log mono">
+    {experience.map((e, i) => (
+      <li class="rv">
+        <span class:list={['node', { head: e.head, root: i === experience.length - 1 }]} aria-hidden="true"></span>
+        <div class="entry">
+          <span class="meta">
+            <span class="amber">{e.hash}</span>
+            {e.head && <> (HEAD -&gt; {lang === 'tr' ? 'kariyer' : 'career'})</>}
+            {e.tag && <> (tag: {pick(e.tag, lang)})</>}
+            {' · '}{e.dates}
+          </span>
+          <span class="role">{pick(e.role, lang)} · {e.org}</span>
+          {e.desc && <span class="desc">{pick(e.desc, lang)}</span>}
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .exp { display: flex; flex-wrap: wrap; gap: 56px; padding-bottom: 48px; }
+  .intro { flex: 1 1 320px; }
+  .cv { align-self: flex-start; margin-top: 8px; font-size: 14px; }
+  .log { flex: 2 1 600px; position: relative; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 36px; min-width: 0; }
+  .log::before { content: ''; position: absolute; left: 7px; top: 10px; bottom: 30px; width: 2px; background: linear-gradient(var(--accent), var(--line-2)); transform-origin: top; animation: grow-y 1.8s cubic-bezier(.2, .8, .2, 1) both; }
+  li { display: flex; gap: 24px; }
+  .node { flex-shrink: 0; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--accent); background: var(--bg); position: relative; top: 4px; }
+  .node.head { background: var(--accent); box-shadow: 0 0 0 4px var(--bg); }
+  .node.root { border-color: var(--line-3); }
+  .entry { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .meta { font-size: 13px; color: var(--dim); }
+  .role { font-family: var(--display); font-size: 24px; font-weight: 600; color: var(--text); }
+  .desc { font-family: var(--sans); font-size: 15px; line-height: 1.6; color: var(--muted); }
+</style>

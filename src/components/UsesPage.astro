@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import { type Lang, useT, routes, type UiKey } from '../i18n/ui';
+import { uses } from '../data/content';
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+const cats = ['all', 'board', 'periph', 'meas', 'bench', 'sw'] as const;
+---
+<Base lang={lang} title={t('uses.title')} description={t('uses.lead')} nav="back" alt={lang === 'tr' ? routes.en.bench : routes.tr.bench}>
+  <section class="wrap head" data-uses>
+    <div class="section-head">
+      <span class="eyebrow">{t('uses.eyebrow')}</span>
+      <h1>{t('uses.title')}</h1>
+      <p class="lead">{t('uses.lead')}</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter">
+      {cats.map((c, i) => <button type="button" class="pill" data-cat={c} aria-pressed={i === 0 ? 'true' : 'false'}>{t(`cat.${c}` as UiKey)}</button>)}
+    </div>
+  </section>
+  <section class="wrap tbl-wrap">
+    <div class="tbl">
+      <div class="scroll">
+        <table>
+          <thead class="mono"><tr><th>{t('uses.ref')}</th><th>{t('uses.part')}</th><th>{t('uses.cat')}</th><th>{t('uses.why')}</th></tr></thead>
+          <tbody>
+            {uses.map((u) => (
+              <tr data-row={u.cat}>
+                <td class="mono accent">{u.ref}</td>
+                <td class="part">{u.name}</td>
+                <td class="mono dim small">{t(`cat.${u.cat}` as UiKey)}</td>
+                <td class="muted">{u.why[lang]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="foot mono"><span><span data-count>{uses.length}</span> {t('uses.items')}</span><span>yusufcakirca.com/{lang === 'tr' ? 'tezgah' : 'en/bench'}</span></div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-uses]');
+  if (root) {
+    const btns = [...root.querySelectorAll<HTMLButtonElement>('[data-cat]')];
+    const rows = [...document.querySelectorAll<HTMLTableRowElement>('[data-row]')];
+    const count = document.querySelector<HTMLElement>('[data-count]')!;
+    btns.forEach((b) => b.addEventListener('click', () => {
+      const c = b.dataset.cat!;
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      let n = 0;
+      rows.forEach((r) => { const show = c === 'all' || r.dataset.row === c; r.hidden = !show; if (show) n++; });
+      count.textContent = String(n);
+    }));
+  }
+</script>
+
+<style>
+  .head { padding-block: 72px 40px; display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: flex-end; }
+  h1 { margin: 0; font-family: var(--display); font-size: clamp(44px, 6vw, 72px); line-height: 1.02; letter-spacing: -0.03em; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tbl-wrap { padding-bottom: 96px; }
+  .tbl { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; min-width: 720px; border-collapse: collapse; }
+  th { text-align: left; font-size: 12px; font-weight: 400; color: var(--dim); padding: 14px 24px; border-bottom: 1px solid var(--line); }
+  td { padding: 18px 24px; border-bottom: 1px solid #161d23; vertical-align: baseline; font-size: 15px; line-height: 1.55; }
+  tr[hidden] { display: none; }
+  tbody tr { transition: background .2s; }
+  tbody tr:hover { background: var(--card); }
+  .part { font-size: 16px; font-weight: 500; white-space: nowrap; }
+  .small { font-size: 12px; }
+  .foot { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; padding: 14px 24px; font-size: 12px; color: var(--dim); }
+</style>

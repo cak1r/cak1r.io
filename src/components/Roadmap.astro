@@ -1,0 +1,44 @@
+---
+import { type Lang, useT } from '../i18n/ui';
+import { roadmap, pick } from '../data/content';
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+---
+<section id="tezgah" class="band">
+  <div class="wrap section stack inner">
+    <div class="section-head">
+      <span class="eyebrow amber">{t('bench.eyebrow')}</span>
+      <h2 class="h2">{t('bench.title')}</h2>
+      <p class="lead">{t('bench.lead')}</p>
+    </div>
+    <div class="track" aria-hidden="true">
+      <span class="dot on"></span><span class="flow line"></span><span class="dot"></span><span class="line idle"></span><span class="dot"></span>
+    </div>
+    <div class="phases">
+      {roadmap.map((r) => (
+        <div class="card rv phase">
+          <span class:list={['mono ph', { amber: r.active }]}>{pick(r.phase, lang)}</span>
+          <h3>{pick(r.title, lang)}</h3>
+          <p>{pick(r.desc, lang)}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .band { background: var(--panel); border-block: 1px solid var(--line); }
+  .inner { gap: 40px; }
+  .track { display: flex; align-items: center; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--line-3); flex-shrink: 0; }
+  .dot.on { background: var(--amber); border-color: var(--amber); }
+  .line { height: 2px; flex-grow: 1; }
+  .line.flow { background: repeating-linear-gradient(90deg, var(--amber) 0 8px, transparent 8px 16px); }
+  .idle { background: var(--line-2); }
+  .phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; }
+  .phase { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .ph { font-size: 12px; color: var(--dim); }
+  .ph.amber { color: var(--amber); }
+  h3 { margin: 0; font-family: var(--display); font-size: 22px; }
+  p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+</style>

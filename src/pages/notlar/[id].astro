@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import NotePage from '../../components/NotePage.astro';
+export async function getStaticPaths() {
+  const notes = await getCollection('notes', (n) => n.data.lang === 'tr' && (import.meta.env.DEV || !n.data.draft));
+  return notes.map((note) => ({ params: { id: note.id }, props: { note } }));
+}
+const { note } = Astro.props;
+---
+<NotePage note={note} />

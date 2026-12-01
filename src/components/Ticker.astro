@@ -1,0 +1,13 @@
+---
+import { ticker } from '../data/content';
+---
+<div class="ticker" aria-hidden="true">
+  <div class="track tick mono">
+    {[...ticker, ...ticker].map((s) => <span>{s}</span>)}
+  </div>
+</div>
+
+<style>
+  .ticker { border-block: 1px solid var(--line); overflow: hidden; padding: 16px 0; background: var(--panel); }
+  .track { display: flex; gap: 48px; width: max-content; font-size: 15px; color: var(--faint); white-space: nowrap; }
+</style>

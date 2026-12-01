@@ -1,0 +1,8 @@
+---
+import Base from '../../layouts/Base.astro';
+import NotesList from '../../components/NotesList.astro';
+import { routes } from '../../i18n/ui';
+---
+<Base lang="tr" title="Tezgah notları" alt={routes.en.notes} nav="back">
+  <NotesList lang="tr" />
+</Base>
