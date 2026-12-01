@@ -28,7 +28,7 @@ npm run build    # dist/ klasörüne üretim çıktısı
 
 ## Yayından önce doldurulacaklar
 
-- [ ] `src/config.ts` → `email` (boşsa e-posta butonu gizli kalır)
+- [x] `src/config.ts` → `email`
 - [ ] `public/cv.pdf` → CV dosyası (menüdeki "CV indir" ve konsoldaki `cv` buna bakar)
 - [ ] `src/data/content.ts` → deneyim tarihleri `[TARİH]`, `[YIL]`, `[ÜNİVERSİTE]`; şerit metre `[DURUM]`; tezgahtaki `[OSİLOSKOP]` vb.
 - [ ] Proje görselleri → `public/img/` altına koy, `content.ts`'te ilgili projeye `image: '/img/...'` ekle
