@@ -33,8 +33,10 @@ npm run build    # dist/ klasörüne üretim çıktısı
 - [x] `src/data/content.ts` → deneyim tarihleri ve üniversite (CV'den)
 - [ ] Tezgahım'a ölçüm aletlerin (osiloskop, lojik analizör, lehim istasyonu…) — `uses` listesine satır ekle
 - [x] Proje görselleri → `public/img/` (sayaç, röle, LoRa); diğer kartlar hâlâ yer tutucu
-- [x] `tekstil-performans-takip.md` → `hero: '/media/sayac.mp4'` (sessiz, 8,5 sn)
+- [x] `tekstil-performans-takip.md` → `hero: '/media/sayac.mp4'` (tam video, sessiz, operatör adı bulanık, oynatıcı kontrollü)
 - [ ] Vaka çalışmasına problem ve öğrendiklerin bölümleri
+- [x] Her projenin TR/EN detay sayfası (`src/content/projects/*.md`, İngilizcesi `en/` altında). Bilinmeyenler `[KÖŞELİ PARANTEZ]` ve `todo:` listesinde; yalnızca `astro dev`te görünür, yayına çıkmaz
+- [ ] Detay sayfalarındaki `todo:` maddelerini doldur (panel, gateway, nistagmus, metre fotoğrafları dahil)
 - [ ] `src/content/notes/optokuplor-darbe-okuma.md` → köşeli parantezli paragraflar, sonra `draft: false`
 - [ ] PCB görüntüleyici (`src/components/PcbViewer.astro`) şu an temsili çizimle kapalı (`pcb: false`); gerçek Gerber/SVG katmanları eklenince açılacak
 
