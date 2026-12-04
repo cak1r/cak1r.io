@@ -6,7 +6,7 @@ const t = useT(lang);
 const tr = lang === 'tr';
 const contact = [SITE.email ? `${tr ? 'e-posta' : 'email'}: ${SITE.email}` : '', `github.com/${SITE.github}`, 'linkedin: yusuf-çakırca'].filter(Boolean);
 const cmds: Record<string, string[]> = {
-  help: [tr ? 'komutlar: whoami, projects, skills, cv, contact, github, lang, clear, exit' : 'commands: whoami, projects, skills, cv, contact, github, lang, clear, exit'],
+  help: [tr ? 'komutlar: whoami, projects, skills, cv, contact, github, lang, theme, clear, exit' : 'commands: whoami, projects, skills, cv, contact, github, lang, theme, clear, exit'],
   whoami: [tr ? 'yusuf çakırca — gömülü yazılım mühendisi, istanbul' : 'yusuf çakırca — embedded software engineer, istanbul', 'esp32 · stm32 · freertos · pcb'],
   projects: tr
     ? ['P-01 tekstil performans takip  [pilot: 20 makine]', 'P-02 wi-fi mesh akıllı ev modülleri · P-03 lora saha cihazı', 'P-04 bilgi paneli · P-05 stm32h743 gateway [tezgahta]', 'P-06 nistagmus eğitim modeli · P-07 akıllı şerit metre']
@@ -22,6 +22,8 @@ const data = JSON.stringify({
   opening: tr ? 'açılıyor:' : 'opening:',
   notFound: tr ? 'komut bulunamadı:' : 'command not found:',
   hint: tr ? '— "help" yazın' : '— type "help"',
+  theme: tr ? 'tema:' : 'theme:',
+  themeUsage: tr ? 'kullanım: theme [light|dark]' : 'usage: theme [light|dark]',
   sudo: tr ? 'yetki reddedildi. mülakat davetleri ise her zaman kabul.' : 'permission denied. interview invites, however, are always accepted.',
 });
 ---
@@ -78,6 +80,14 @@ const data = JSON.stringify({
     if (c === 'cv') { print(`${cfg.opening} ${cfg.cv}`); window.open(cfg.cv, '_blank'); return; }
     if (c === 'github') { print(`${cfg.opening} ${cfg.github}`); window.open(cfg.github, '_blank', 'noopener'); return; }
     if (c === 'lang') { location.href = cfg.other; return; }
+    if (c === 'theme' || c.startsWith('theme ')) {
+      const root = document.documentElement;
+      const arg = c.split(/\s+/)[1] ?? (root.dataset.theme === 'light' ? 'dark' : 'light');
+      if (arg !== 'light' && arg !== 'dark') { print(cfg.themeUsage); return; }
+      (window as unknown as { __setTheme: (t: string) => void }).__setTheme(arg);
+      print(`${cfg.theme} ${arg}`);
+      return;
+    }
     if (c.startsWith('sudo')) { print(cfg.sudo); return; }
     const lines: string[] | undefined = cfg.cmds[c];
     if (lines) lines.forEach((l) => print(l));
@@ -86,7 +96,7 @@ const data = JSON.stringify({
 </script>
 
 <style>
-  .console { position: fixed; right: 24px; bottom: 24px; z-index: 20; width: min(520px, calc(100vw - 32px)); border: 1px solid var(--line-2); border-radius: 14px; background: #080a0c; box-shadow: 0 24px 60px rgba(0, 0, 0, .6); overflow: hidden; }
+  .console { position: fixed; right: 24px; bottom: 24px; z-index: 20; width: min(520px, calc(100vw - 32px)); border: 1px solid var(--line-2); border-radius: 14px; background: var(--inset); box-shadow: 0 24px 60px var(--shadow); overflow: hidden; }
   .console[hidden] { display: none; }
   .bar { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px 6px 14px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--dim); }
   .bar button { background: transparent; border: 0; color: var(--muted); font-size: 18px; cursor: pointer; min-width: 40px; min-height: 40px; }

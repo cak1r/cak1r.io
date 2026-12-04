@@ -122,7 +122,7 @@ const pct = (x: number) => `${((x / 720) * 100).toFixed(2)}%`;
   .scope-head, .scope-foot { padding: 7px 16px; font-size: 12px; color: var(--dim); }
   .scope-head { border-bottom: 1px solid var(--line); }
   .scope-foot { border-top: 1px solid var(--line); color: var(--muted); overflow-wrap: anywhere; padding-block: 10px; }
-  .screen { position: relative; padding: 10px 12px 14px; background-image: linear-gradient(#18202780 1px, transparent 1px), linear-gradient(90deg, #18202780 1px, transparent 1px); background-size: 36px 30px; }
+  .screen { position: relative; padding: 10px 12px 14px; background-image: linear-gradient(color-mix(in srgb, var(--grid) 50%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--grid) 50%, transparent) 1px, transparent 1px); background-size: 36px 30px; }
   .plot { position: relative; }
   .labels { position: relative; height: 40px; }
   .labels :global(span) { position: absolute; top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; font-family: var(--mono); white-space: nowrap; }
