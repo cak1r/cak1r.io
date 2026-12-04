@@ -1,10 +1,14 @@
 ---
+import { getCollection } from 'astro:content';
 import { type Lang, useT, routes } from '../i18n/ui';
 import { projects, pick } from '../data/content';
 const { lang } = Astro.props as { lang: Lang };
 const t = useT(lang);
 const filters = [['all', t('filter.all')], ['hw', t('filter.hw')], ['fw', t('filter.fw')], ['sys', t('filter.sys')]];
-const hrefOf = (p: (typeof projects)[number]) => (p.detail ? routes.tr.project(p.detail) : p.repo ?? p.anchor ?? '#projeler');
+// Bu dilde vaka sayfası olan projeler; yoksa Türkçe sayfaya düşer.
+const localized = new Set((await getCollection('projects', (e) => e.data.lang === lang)).map((e) => e.id.replace(/^en\//, '')));
+const projectHref = (slug: string) => (localized.has(slug) ? routes[lang].project(slug) : routes.tr.project(slug));
+const hrefOf = (p: (typeof projects)[number]) => (p.detail ? projectHref(p.detail) : p.repo ?? p.anchor ?? '#projeler');
 ---
 <section id="projeler" class="wrap section stack gap" data-filterable>
   <div class="section-row">

@@ -1,17 +1,22 @@
 ---
-import { render, type CollectionEntry } from 'astro:content';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PcbViewer from './PcbViewer.astro';
-import { useT, routes } from '../i18n/ui';
+import { useT, routes, otherLang } from '../i18n/ui';
 interface Props { project: CollectionEntry<'projects'> }
 const { project } = Astro.props;
 const d = project.data;
 const lang = d.lang;
 const t = useT(lang);
 const { Content } = await render(project);
+// Diğer dildeki karşılık: TR id "x", EN id "en/x". Varsa dil düğmesi ve hreflang ona bağlanır.
+const slug = project.id.replace(/^en\//, '');
+const other = otherLang(lang);
+const counterpart = (await getCollection('projects', (p) => p.data.lang === other && p.id.replace(/^en\//, '') === slug))[0];
+const alt = counterpart ? routes[other].project(slug) : undefined;
 const isVideo = d.hero?.match(/\.(mp4|webm)$/i);
 ---
-<Base lang={lang} title={d.title} description={d.lead} nav="back" backHref={`${routes[lang].home}#projeler`} backLabel={t('back.projects')}>
+<Base lang={lang} title={d.title} description={d.lead} nav="back" backHref={`${routes[lang].home}#projeler`} backLabel={t('back.projects')} alt={alt}>
   <section class="wrap head">
     <span class="eyebrow">{d.eyebrow}</span>
     <h1>{d.title}</h1>
