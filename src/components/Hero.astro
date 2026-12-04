@@ -129,7 +129,9 @@ const pct = (x: number) => `${((x / 720) * 100).toFixed(2)}%`;
   .labels :global(b) { font-weight: 400; font-size: 14px; color: var(--text); }
   .labels :global(i) { font-style: normal; font-size: 10.5px; color: var(--accent); }
   svg { width: 100%; height: auto; }
-  .scan { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--accent); opacity: .3; box-shadow: 0 0 16px var(--accent); }
+  /* Tarama çizgisi: tam genişlikte bir katman transform ile kayar (left animasyonu her karede yerleşim hesaplatır). */
+  .scan { position: absolute; inset: 0; pointer-events: none; }
+  .scan::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 2px; background: var(--accent); opacity: .3; box-shadow: 0 0 16px var(--accent); }
   .boot-log { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); padding: 16px 20px; font-size: 13px; line-height: 1.8; color: var(--dim); overflow-x: auto; white-space: nowrap; }
   @media (max-width: 640px) { .hero { padding-block: 48px; } .labels :global(i) { display: none; } }
 </style>

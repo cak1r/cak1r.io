@@ -42,31 +42,41 @@ const altUrl = alt ? new URL(alt, Astro.site) : undefined;
   <meta property="og:description" content={desc} />
   <meta property="og:url" content={canonical} />
   <meta property="og:locale" content={lang === 'tr' ? 'tr_TR' : 'en_US'} />
+  <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#0c0d0e" />
   <script is:inline>
-    // Tema: kayıtlı tercih > sistem ayarı. Boyamadan önce çalışır, yanıp sönme olmaz.
+    // Tema (Modern Web Guidance: dark-mode-toggle). Boyamadan önce çalışır, yanıp sönme olmaz.
+    // Kayıt yoksa sistem ayarı izlenir (<meta color-scheme> = "light dark"); düğme sistemin tersini
+    // seçerse "light"/"dark" saklanır, sisteme geri dönerse kayıt silinir. CSS renkleri bu meta'dan okur.
     (() => {
       const root = document.documentElement;
-      const meta = document.querySelector('meta[name="theme-color"]');
+      const scheme = document.querySelector('meta[name="color-scheme"]');
+      const bar = document.querySelector('meta[name="theme-color"]');
       const mq = matchMedia('(prefers-color-scheme: light)');
-      const saved = () => { try { return localStorage.getItem('theme'); } catch { return null; } };
-      const apply = (t) => {
-        root.dataset.theme = t;
-        meta && meta.setAttribute('content', t === 'light' ? '#f6f5f1' : '#0c0d0e');
+      const valid = (v) => (v === 'light' || v === 'dark' ? v : null);
+      const read = () => { try { return valid(localStorage.getItem('theme')); } catch { return null; } };
+      const sys = () => (mq.matches ? 'light' : 'dark');
+      let pref = read();
+      const apply = () => {
+        const t = pref ?? sys();
+        scheme.content = pref ?? 'light dark';
+        root.dataset.theme = t; // JS ve eski tarayıcı yedeği için çözümlenmiş tema
+        bar.content = t === 'light' ? '#f6f5f1' : '#0c0d0e';
         document.dispatchEvent(new CustomEvent('themechange', { detail: t }));
       };
       window.__setTheme = (t) => {
-        try { localStorage.setItem('theme', t); } catch {}
-        apply(t);
+        pref = t === sys() ? null : t;
+        try { pref ? localStorage.setItem('theme', pref) : localStorage.removeItem('theme'); } catch {}
+        apply();
       };
-      const s = saved();
-      apply(s === 'light' || s === 'dark' ? s : mq.matches ? 'light' : 'dark');
-      mq.addEventListener('change', (e) => { const v = saved(); if (v !== 'light' && v !== 'dark') apply(e.matches ? 'light' : 'dark'); });
+      apply();
+      mq.addEventListener('change', apply);
+      addEventListener('storage', (e) => { if (e.key === 'theme' || e.key === null) { pref = read(); apply(); } });
     })();
   </script>
 </head>
 <body>
-  <a href="#main" class="sr-only">{lang === 'tr' ? 'İçeriğe geç' : 'Skip to content'}</a>
+  <a href="#main" class="skip">{lang === 'tr' ? 'İçeriğe geç' : 'Skip to content'}</a>
   <Nav lang={lang} alt={alt} mode={nav} backHref={backHref} backLabel={backLabel} />
   <main id="main"><slot /></main>
   <Footer lang={lang} />
