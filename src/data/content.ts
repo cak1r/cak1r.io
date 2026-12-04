@@ -11,7 +11,8 @@ export interface Project {
   desc: L;
   tags: L[] | string[];
   media: L; // public/ altındaki görsel yolu ya da yer tutucu metni
-  image?: string; // örn. '/img/sayac.jpg' — verilirse yer tutucu yerine gösterilir
+  image?: string; // örn. '/img/sayac.webp' — verilirse yer tutucu yerine gösterilir (800 px genişlik, WebP)
+  imageAlt?: L; // görselin TR/EN alternatif metni
   detail?: string; // src/content/projects altındaki proje sayfası id'si
   repo?: string;
   anchor?: string;
@@ -21,6 +22,8 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: 'sayac', detail: 'tekstil-performans-takip', cats: ['fw', 'sys'],
+    image: '/img/sayac.webp',
+    imageAlt: { tr: 'Dikiş makinesine takılı 7 inç dokunmatik ekran: üretim adedi ve kırmızı zemin üzerinde %78 verim', en: '7-inch touchscreen mounted on a sewing machine showing the piece count and 78% efficiency on a red background' },
     title: { tr: 'Tekstil Performans Takip Sistemi', en: 'Textile Performance Tracking System' },
     org: { tr: 'Dinamik Teknoloji', en: 'Dinamik Teknoloji' },
     metric: { tr: '20 makinede pilot', en: 'Piloted on 20 machines' },
@@ -33,6 +36,8 @@ export const projects: Project[] = [
   },
   {
     id: 'role', cats: ['hw', 'fw'], anchor: '#projeler',
+    image: '/img/role.webp',
+    imageAlt: { tr: 'Mavi 3B baskı muhafazaya yerleştirilmiş modül kartı ve yeşil klemens konnektörü', en: 'Module board fitted in a blue 3D-printed enclosure with a green terminal-block connector' },
     title: { tr: 'Wi-Fi Mesh Akıllı Ev Modülleri', en: 'Wi-Fi Mesh Smart Home Modules' },
     org: { tr: 'Merkotech', en: 'Merkotech' },
     metric: { tr: 'Uçtan uca', en: 'End to end' },
@@ -42,12 +47,14 @@ export const projects: Project[] = [
   },
   {
     id: 'lora', cats: ['hw'], anchor: '#projeler',
+    image: '/img/lora.webp',
+    imageAlt: { tr: 'LoRa TX Mini v2 kartı: CubeCell PSoC + LoRa modülü, süperkapasitör ve harici anten', en: 'LoRa TX Mini v2 board: CubeCell PSoC + LoRa module, supercapacitor and external antenna' },
     title: { tr: 'LoRa Tabanlı Saha Cihazı', en: 'LoRa Field Device' },
     org: { tr: 'FatigPro · TÜBİTAK 2247-C STAR', en: 'FatigPro · TÜBİTAK 2247-C STAR' },
     metric: { tr: 'TÜBİTAK', en: 'TÜBİTAK' },
     media: { tr: '[FOTO: LoRa kartı + kutu]', en: '[PHOTO: LoRa board + enclosure]' },
     desc: { tr: 'Yorulma sensörü verisini okuyup LoRa ile köprü düğümde toplayan, oradan kök düğüme ileten sistem; veri toplama kartını tasarladım.', en: 'A system that reads fatigue-sensor data and collects it at a bridge node over LoRa before forwarding it to the root node; I designed the acquisition board.' },
-    tags: [{ tr: 'LoRa', en: 'LoRa' }, { tr: 'ESP32', en: 'ESP32' }, { tr: 'PCB', en: 'PCB' }, { tr: 'Altium', en: 'Altium' }],
+    tags: [{ tr: 'LoRa', en: 'LoRa' }, { tr: 'CubeCell (PSoC + LoRa)', en: 'CubeCell (PSoC + LoRa)' }, { tr: 'PCB', en: 'PCB' }, { tr: 'Altium', en: 'Altium' }],
   },
   {
     id: 'panel', cats: ['fw', 'sys'], repo: 'https://github.com/cak1r/desk-panel',

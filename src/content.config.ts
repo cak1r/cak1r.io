@@ -26,6 +26,8 @@ const projects = defineCollection({
     lang: z.enum(['tr', 'en']).default('tr'),
     meta: z.object({ role: z.string(), hardware: z.string(), software: z.string(), scale: z.string() }),
     hero: z.string().optional(), // public/ altındaki video veya görsel
+    heroPoster: z.string().optional(), // video için ilk kare (WebP)
+    heroAlt: z.string().default(''), // görselin/videonun alternatif metni
     heroPlaceholder: z.string().default(''),
     architecture: z.array(z.object({ layer: z.string(), title: z.string(), sub: z.string() })).default([]),
     pcb: z.boolean().default(false),

@@ -32,8 +32,9 @@ npm run build    # dist/ klasörüne üretim çıktısı
 - [x] `public/cv.pdf` → CV dosyası
 - [x] `src/data/content.ts` → deneyim tarihleri ve üniversite (CV'den)
 - [ ] Tezgahım'a ölçüm aletlerin (osiloskop, lojik analizör, lehim istasyonu…) — `uses` listesine satır ekle
-- [ ] Proje görselleri → `public/img/` altına koy, `content.ts`'te ilgili projeye `image: '/img/...'` ekle
-- [ ] `src/content/projects/tekstil-performans-takip.md` → video/görsel için `hero: '/media/sayac.webm'`; istersen problem ve öğrendiklerin bölümleri
+- [x] Proje görselleri → `public/img/` (sayaç, röle, LoRa); diğer kartlar hâlâ yer tutucu
+- [x] `tekstil-performans-takip.md` → `hero: '/media/sayac.mp4'` (sessiz, 8,5 sn)
+- [ ] Vaka çalışmasına problem ve öğrendiklerin bölümleri
 - [ ] `src/content/notes/optokuplor-darbe-okuma.md` → köşeli parantezli paragraflar, sonra `draft: false`
 - [ ] PCB görüntüleyici (`src/components/PcbViewer.astro`) şu an temsili çizimle kapalı (`pcb: false`); gerçek Gerber/SVG katmanları eklenince açılacak
 
