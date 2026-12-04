@@ -55,8 +55,8 @@ export const projects: Project[] = [
     org: { tr: 'Kişisel proje · açık kaynak', en: 'Personal project · open source' },
     metric: { tr: 'GitHub ↗', en: 'GitHub ↗' },
     media: { tr: '[GIF: ekran geçişleri]', en: '[GIF: screen transitions]' },
-    desc: { tr: 'ESP32-S3 ve 7" dokunmatik ekranda LVGL v9 arayüzü; TinyUSB ile sürücüsüz HID makro ve medya kontrolü, MQTT ile PC’den canlı durum.', en: 'An LVGL v9 UI on an ESP32-S3 with a 7" touchscreen; driverless HID macros and media control via TinyUSB, live PC status over MQTT.' },
-    tags: [{ tr: 'ESP32-S3', en: 'ESP32-S3' }, { tr: 'LVGL v9', en: 'LVGL v9' }, { tr: 'TinyUSB HID', en: 'TinyUSB HID' }, { tr: 'MQTT', en: 'MQTT' }, { tr: 'Python', en: 'Python' }],
+    desc: { tr: 'ESP32-S3 ve 7" dokunmatik ekranda LVGL 8.4 arayüzü; TinyUSB ile sürücüsüz HID makro ve medya kontrolü, MQTT ile PC’den canlı durum.', en: 'An LVGL 8.4 UI on an ESP32-S3 with a 7" touchscreen; driverless HID macros and media control via TinyUSB, live PC status over MQTT.' },
+    tags: [{ tr: 'ESP32-S3', en: 'ESP32-S3' }, { tr: 'LVGL 8.4', en: 'LVGL 8.4' }, { tr: 'TinyUSB HID', en: 'TinyUSB HID' }, { tr: 'MQTT', en: 'MQTT' }, { tr: 'Python', en: 'Python' }],
   },
   {
     id: 'gateway', cats: ['fw', 'sys'], anchor: '#tezgah', wip: true,
@@ -130,12 +130,12 @@ export const roadmap = [
 export type UseCat = 'board' | 'periph' | 'meas' | 'bench' | 'sw';
 export const uses: { ref: string; name: string; cat: UseCat; why: L }[] = [
   { ref: 'U1', name: 'NUCLEO-H743ZI2', cat: 'board', why: { tr: 'FDCAN (CAN-FD) ve Ethernet bir arada; gateway ve uçuş kontrol bilgisayarı projesinin ana kartı.', en: 'FDCAN (CAN-FD) and Ethernet on one board; the main board for the gateway and flight computer project.' } },
-  { ref: 'U2', name: 'Waveshare ESP32-S3-Touch-LCD-7', cat: 'board', why: { tr: '800×480 RGB panel; masaüstü bilgi panelinde LVGL v9 ve özel RGB sürücüsüyle.', en: '800×480 RGB panel; runs the desk panel with LVGL v9 and a custom RGB driver.' } },
+  { ref: 'U2', name: 'Waveshare ESP32-S3-Touch-LCD-7', cat: 'board', why: { tr: '800×480 RGB panel; masaüstü bilgi panelinde LVGL 8.4 ve yırtılmasız RGB sürücüsüyle.', en: '800×480 RGB panel; runs the desk panel with LVGL 8.4 and a tear-free RGB driver.' } },
   { ref: 'U4', name: 'SN65HVD230', cat: 'periph', why: { tr: '3,3 V CAN transceiver; STM32 ile doğrudan uyumlu.', en: '3.3 V CAN transceiver; talks directly to the STM32.' } },
   { ref: 'R1', name: '120 Ω', cat: 'periph', why: { tr: 'CAN hattının iki ucunda yansımayı önleyen sonlandırma.', en: 'Termination at both ends of the CAN bus to stop reflections.' } },
   { ref: 'SW1', name: 'Altium Designer', cat: 'sw', why: { tr: 'Şema ve PCB yerleşimi; akıllı röle ve LoRa kartları burada çizildi.', en: 'Schematics and PCB layout; the smart relay and LoRa boards were drawn here.' } },
   { ref: 'SW2', name: 'ESP-IDF + FreeRTOS', cat: 'sw', why: { tr: 'ESP32 tarafının çatısı; görev, kuyruk ve sürücü katmanı.', en: 'The ESP32 framework; tasks, queues and the driver layer.' } },
-  { ref: 'SW3', name: 'LVGL v9', cat: 'sw', why: { tr: 'Dokunmatik gömülü arayüzler için.', en: 'For embedded touch UIs.' } },
+  { ref: 'SW3', name: 'LVGL 8.4', cat: 'sw', why: { tr: 'Dokunmatik gömülü arayüzler için.', en: 'For embedded touch UIs.' } },
   { ref: 'SW4', name: 'SocketCAN · vcan · socat', cat: 'sw', why: { tr: 'Kart gelmeden CAN ve Modbus RTU geliştirmek için (Faz 0).', en: 'Developing CAN and Modbus RTU before the board arrives (Phase 0).' } },
   { ref: 'SW5', name: 'Python · Flask', cat: 'sw', why: { tr: 'PC yardımcı servisleri, API ve test araçları.', en: 'PC companion services, APIs and test tools.' } },
   { ref: 'SW6', name: 'Claude Code', cat: 'sw', why: { tr: 'Firmware projelerinde CLAUDE.md ile kalıcı bağlamlı yardımcı.', en: 'A coding assistant with persistent context via CLAUDE.md in firmware projects.' } },
