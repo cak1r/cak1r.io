@@ -32,6 +32,9 @@ const projects = defineCollection({
     architecture: z.array(z.object({ layer: z.string(), title: z.string(), sub: z.string() })).default([]),
     pcb: z.boolean().default(false),
     results: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
+    gallery: z.array(z.object({ src: z.string(), alt: z.string(), caption: z.string().optional() })).default([]), // public/ altındaki görseller
+    repo: z.string().optional(), // açık kaynak depo bağlantısı
+    todo: z.array(z.string()).default([]), // doldurulacaklar; yalnızca `astro dev`te görünür
     next: z.object({ title: z.string(), href: z.string() }).optional(),
   }),
 });

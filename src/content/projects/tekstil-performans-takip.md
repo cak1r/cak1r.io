@@ -10,7 +10,7 @@ meta:
   scale: '20 makinede pilot → 1000 makine hedefi'
 hero: '/media/sayac.mp4'
 heroPoster: '/media/sayac-poster.webp'
-heroAlt: 'Dikiş makinesine takılı 7 inç ekranda operatörün operasyon listesinden seçim yapması'
+heroAlt: 'Sahadan video: dikiş makinesine takılı 7 inç ekranda verim göstergesi, operatör girişi, operasyon seçimi ve makinede dikiş. Ses yok; operatör adı bulanıklaştırıldı.'
 architecture:
   - { layer: 'SAHA', title: 'Dikiş makinesi', sub: 'Darbe çıkışı' }
   - { layer: 'DONANIM', title: 'Optokuplör', sub: 'Galvanik izolasyon' }
@@ -23,7 +23,7 @@ pcb: false
 results:
   - { value: '20', label: 'makinede pilot kurulum' }
   - { value: '1000', label: 'makinelik ölçek hedefi için tasarlanan mimari' }
-next: { title: 'Diğer projeler', href: '/#projeler' }
+next: { title: 'Wi-Fi Mesh Akıllı Ev Modülleri', href: '/projeler/akilli-ev-mesh-modulleri/' }
 ---
 
 ## Ne yaptım

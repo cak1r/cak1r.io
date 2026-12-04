@@ -35,7 +35,7 @@ export const projects: Project[] = [
     tags: [{ tr: 'ESP32-S3', en: 'ESP32-S3' }, { tr: 'FreeRTOS', en: 'FreeRTOS' }, { tr: 'LVGL', en: 'LVGL' }, { tr: 'Kesme tabanlı ölçüm', en: 'Interrupt-based sensing' }, { tr: 'MQTT · HTTP', en: 'MQTT · HTTP' }, { tr: 'SQL', en: 'SQL' }],
   },
   {
-    id: 'role', cats: ['hw', 'fw'], anchor: '#projeler',
+    id: 'role', detail: 'akilli-ev-mesh-modulleri', cats: ['hw', 'fw'],
     image: '/img/role.webp',
     imageAlt: { tr: 'Mavi 3B baskı muhafazaya yerleştirilmiş modül kartı ve yeşil klemens konnektörü', en: 'Module board fitted in a blue 3D-printed enclosure with a green terminal-block connector' },
     title: { tr: 'Wi-Fi Mesh Akıllı Ev Modülleri', en: 'Wi-Fi Mesh Smart Home Modules' },
@@ -46,7 +46,7 @@ export const projects: Project[] = [
     tags: [{ tr: 'ESP32', en: 'ESP32' }, { tr: 'Wi-Fi mesh', en: 'Wi-Fi mesh' }, { tr: 'MQTT', en: 'MQTT' }, { tr: 'Home Assistant', en: 'Home Assistant' }, { tr: 'Altium', en: 'Altium' }],
   },
   {
-    id: 'lora', cats: ['hw'], anchor: '#projeler',
+    id: 'lora', detail: 'lora-saha-cihazi', cats: ['hw'],
     image: '/img/lora.webp',
     imageAlt: { tr: 'LoRa TX Mini v2 kartı: CubeCell PSoC + LoRa modülü, süperkapasitör ve harici anten', en: 'LoRa TX Mini v2 board: CubeCell PSoC + LoRa module, supercapacitor and external antenna' },
     title: { tr: 'LoRa Tabanlı Saha Cihazı', en: 'LoRa Field Device' },
@@ -57,16 +57,16 @@ export const projects: Project[] = [
     tags: [{ tr: 'LoRa', en: 'LoRa' }, { tr: 'CubeCell (PSoC + LoRa)', en: 'CubeCell (PSoC + LoRa)' }, { tr: 'PCB', en: 'PCB' }, { tr: 'Altium', en: 'Altium' }],
   },
   {
-    id: 'panel', cats: ['fw', 'sys'], repo: 'https://github.com/cak1r/desk-panel',
+    id: 'panel', detail: 'masaustu-bilgi-paneli', cats: ['fw', 'sys'], repo: 'https://github.com/cak1r/desk-panel',
     title: { tr: 'Masaüstü Bilgi Paneli', en: 'Desktop Info Panel' },
     org: { tr: 'Kişisel proje · açık kaynak', en: 'Personal project · open source' },
-    metric: { tr: 'GitHub ↗', en: 'GitHub ↗' },
+    metric: { tr: 'Açık kaynak', en: 'Open source' },
     media: { tr: '[GIF: ekran geçişleri]', en: '[GIF: screen transitions]' },
     desc: { tr: 'ESP32-S3 ve 7" dokunmatik ekranda LVGL v9 arayüzü; TinyUSB ile sürücüsüz HID makro ve medya kontrolü, MQTT ile PC’den canlı durum.', en: 'An LVGL v9 UI on an ESP32-S3 with a 7" touchscreen; driverless HID macros and media control via TinyUSB, live PC status over MQTT.' },
     tags: [{ tr: 'ESP32-S3', en: 'ESP32-S3' }, { tr: 'LVGL v9', en: 'LVGL v9' }, { tr: 'TinyUSB HID', en: 'TinyUSB HID' }, { tr: 'MQTT', en: 'MQTT' }, { tr: 'Python', en: 'Python' }],
   },
   {
-    id: 'gateway', cats: ['fw', 'sys'], anchor: '#tezgah', wip: true,
+    id: 'gateway', detail: 'stm32-gateway', cats: ['fw', 'sys'], wip: true,
     title: { tr: 'STM32H743 Çok Protokollü Gateway', en: 'STM32H743 Multi-Protocol Gateway' },
     org: { tr: 'Kişisel proje · devam ediyor', en: 'Personal project · in progress' },
     metric: { tr: 'Tezgahta', en: 'On the bench' },
@@ -75,7 +75,7 @@ export const projects: Project[] = [
     tags: [{ tr: 'STM32H7', en: 'STM32H7' }, { tr: 'FDCAN', en: 'FDCAN' }, { tr: 'lwIP', en: 'lwIP' }, { tr: 'Modbus RTU', en: 'Modbus RTU' }, { tr: 'FreeRTOS', en: 'FreeRTOS' }],
   },
   {
-    id: 'nistagmus', cats: ['hw', 'fw'], anchor: '#projeler',
+    id: 'nistagmus', detail: 'nistagmus-egitim-modeli', cats: ['hw', 'fw'],
     title: { tr: 'Nistagmus Eğitim Modeli', en: 'Nystagmus Trainer' },
     org: { tr: 'Lisans projesi', en: 'Undergraduate project' },
     metric: { tr: 'Tıp eğitimi', en: 'Medical training' },
@@ -84,7 +84,7 @@ export const projects: Project[] = [
     tags: [{ tr: 'ESP32', en: 'ESP32' }, { tr: 'Mikro servo', en: 'Micro servo' }, { tr: 'Fusion 360', en: 'Fusion 360' }, { tr: '3B modelleme', en: '3D modeling' }],
   },
   {
-    id: 'metre', cats: ['hw', 'fw'], anchor: '#projeler',
+    id: 'metre', detail: 'akilli-serit-metre', cats: ['hw', 'fw'],
     title: { tr: 'Akıllı Şerit Metre', en: 'Smart Measuring Tape' },
     org: { tr: 'Kişisel proje', en: 'Personal project' },
     metric: { tr: '', en: '' },

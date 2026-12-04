@@ -10,55 +10,75 @@ const lang = d.lang;
 const t = useT(lang);
 const { Content } = await render(project);
 const isVideo = d.hero?.match(/\.(mp4|webm)$/i);
+// [KÖŞELİ PARANTEZ] yer tutucuları yayına çıkmaz: üretimde gizlenir, geliştirmede kesik çizgiyle görünür.
+const DEV = import.meta.env.DEV;
+const isPh = (s: string) => /\[[^\]]+\]/.test(s);
+const show = (s: string) => DEV || !isPh(s);
+const meta = [['project.role', d.meta.role], ['project.hw', d.meta.hardware], ['project.sw', d.meta.software], ['project.scale', d.meta.scale]].filter(([, v]) => show(v));
+const results = d.results.filter((r) => show(r.value) && show(r.label));
+const arch = d.architecture.filter((n) => show(n.title) && show(n.sub));
+const slug = project.id.replace(/^en\//, '');
+const alt = routes[lang === 'tr' ? 'en' : 'tr'].project(slug);
 ---
-<Base lang={lang} title={d.title} description={d.lead} nav="back" backHref={`${routes[lang].home}#projeler`} backLabel={t('back.projects')}>
+<Base lang={lang} alt={alt} title={d.title} description={d.lead} nav="back" backHref={`${routes[lang].home}#projeler`} backLabel={t('back.projects')}>
   <section class="wrap head">
     <span class="eyebrow">{d.eyebrow}</span>
     <h1>{d.title}</h1>
     <p class="lead big">{d.lead}</p>
     <dl class="meta">
-      <div><dt class="mono">{t('project.role')}</dt><dd>{d.meta.role}</dd></div>
-      <div><dt class="mono">{t('project.hw')}</dt><dd>{d.meta.hardware}</dd></div>
-      <div><dt class="mono">{t('project.sw')}</dt><dd>{d.meta.software}</dd></div>
-      <div><dt class="mono">{t('project.scale')}</dt><dd>{d.meta.scale}</dd></div>
+      {meta.map(([k, v]) => <div><dt class="mono">{t(k as 'project.role')}</dt><dd class:list={{ ph: isPh(v) }}>{v}</dd></div>)}
     </dl>
+    {d.repo && <a class="pill mono repo" href={d.repo} target="_blank" rel="noopener">GitHub ↗</a>}
   </section>
 
   {d.hero && (
     <section class="wrap">
       <div class="hero-media grid-bg">
         {isVideo
-          ? <video src={d.hero} poster={d.heroPoster} muted loop playsinline preload="metadata" aria-label={d.heroAlt} data-hero-video></video>
+          ? <video src={d.hero} poster={d.heroPoster} controls muted playsinline preload="none" aria-label={d.heroAlt}></video>
           : <img src={d.hero} alt={d.heroAlt} />}
       </div>
     </section>
   )}
 
-  <script>
-    // Hareket azaltma tercihi yoksa videoyu oynat; varsa ilk kare (poster) kalır, kontrollerle oynatılabilir.
-    document.querySelectorAll<HTMLVideoElement>('[data-hero-video]').forEach((v) => {
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) v.controls = true;
-      else v.play().catch(() => { v.controls = true; });
-    });
-  </script>
-
   <section class="wrap body">
     <div class="prose"><Content /></div>
   </section>
 
-  {d.architecture.length > 0 && (
+  {DEV && d.todo.length > 0 && (
+    <section class="wrap todo mono">
+      <strong>// TODO (yalnızca dev)</strong>
+      <ul>{d.todo.map((x) => <li>{x}</li>)}</ul>
+    </section>
+  )}
+
+  {d.gallery.length > 0 && (
+    <section class="wrap gallery-wrap stack">
+      <div class="section-head"><span class="eyebrow">{lang === 'tr' ? '// galeri' : '// gallery'}</span><h2 class="h2">{lang === 'tr' ? 'Tezgahtan kareler' : 'From the bench'}</h2></div>
+      <div class="gallery">
+        {d.gallery.map((g) => (
+          <figure class="card rv shot">
+            <a href={g.src} target="_blank" rel="noopener"><img src={g.src} alt={g.alt} loading="lazy" decoding="async" /></a>
+            {g.caption && <figcaption class="muted">{g.caption}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {arch.length > 0 && (
     <section class="band">
       <div class="wrap section stack arch-wrap">
         <div class="section-head"><span class="eyebrow">{lang === 'tr' ? 'MİMARİ' : 'ARCHITECTURE'}</span><h2 class="h2">{t('project.arch')}</h2></div>
         <div class="arch">
-          {d.architecture.map((n, i) => (
+          {arch.map((n, i) => (
             <div class="node-wrap">
               <div class:list={['node', { key: i === 2 }]}>
                 <span class="mono layer">{n.layer}</span>
                 <span class="title">{n.title}</span>
                 <span class="sub">{n.sub}</span>
               </div>
-              {i < d.architecture.length - 1 && <span class="flow link" aria-hidden="true"></span>}
+              {i < arch.length - 1 && <span class="flow link" aria-hidden="true"></span>}
             </div>
           ))}
         </div>
@@ -68,9 +88,9 @@ const isVideo = d.hero?.match(/\.(mp4|webm)$/i);
 
   {d.pcb && <PcbViewer lang={lang} />}
 
-  {d.results.length > 0 && (
+  {results.length > 0 && (
     <section class="wrap results">
-      {d.results.map((r, i) => (
+      {results.map((r, i) => (
         <div class="card rv result"><span class:list={['value', { accent: i === 0 }]}>{r.value}</span><span class="muted">{r.label}</span></div>
       ))}
     </section>
@@ -97,6 +117,15 @@ const isVideo = d.hero?.match(/\.(mp4|webm)$/i);
   .hero-media { height: clamp(260px, 40vw, 520px); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; display: flex; align-items: center; justify-content: center; background-size: 32px 32px; }
   .hero-media img, .hero-media video { width: 100%; height: 100%; object-fit: cover; }
   .hero-media video { object-fit: contain; } /* 848 px kaynak: kırpıp büyütmek yerine ızgara zeminin ortasında */
+  .ph { outline: 1px dashed var(--amber); outline-offset: 3px; }
+  .repo { align-self: flex-start; }
+  .todo { padding: 20px 24px; border: 1px dashed var(--amber); border-radius: 16px; color: var(--amber); font-size: 13px; margin-top: 40px; }
+  .todo ul { margin: 8px 0 0; padding-left: 18px; }
+  .gallery-wrap { gap: 32px; padding-top: 24px; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 20px; }
+  .shot { margin: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .shot img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--panel); }
+  .shot figcaption { padding: 14px 18px 16px; font-size: 14px; line-height: 1.5; }
   .faint { color: var(--faint); font-size: 14px; text-align: center; padding: 16px; }
   .body { padding-block: 80px 96px; }
   .body .prose { max-width: 820px; }
