@@ -54,7 +54,7 @@ export const projects: Project[] = [
     metric: { tr: 'TÜBİTAK', en: 'TÜBİTAK' },
     media: { tr: '[FOTO: LoRa kartı + kutu]', en: '[PHOTO: LoRa board + enclosure]' },
     desc: { tr: 'Yorulma sensörü verisini okuyup LoRa ile köprü düğümde toplayan, oradan kök düğüme ileten sistem; veri toplama kartını tasarladım.', en: 'A system that reads fatigue-sensor data and collects it at a bridge node over LoRa before forwarding it to the root node; I designed the acquisition board.' },
-    tags: [{ tr: 'LoRa', en: 'LoRa' }, { tr: 'ESP32', en: 'ESP32' }, { tr: 'PCB', en: 'PCB' }, { tr: 'Altium', en: 'Altium' }],
+    tags: [{ tr: 'LoRa', en: 'LoRa' }, { tr: 'CubeCell (PSoC + LoRa)', en: 'CubeCell (PSoC + LoRa)' }, { tr: 'PCB', en: 'PCB' }, { tr: 'Altium', en: 'Altium' }],
   },
   {
     id: 'panel', cats: ['fw', 'sys'], repo: 'https://github.com/cak1r/desk-panel',
