@@ -8,7 +8,9 @@ meta:
   hardware: 'ESP32-S3 tabanlı 7" dokunmatik ekran modülü, optokuplör izolasyonu'
   software: 'C++, FreeRTOS, ESP-IDF, LVGL, MQTT/HTTP, SQL'
   scale: '20 makinede pilot → 1000 makine hedefi'
-# hero: '/media/sayac.webm'   # public/media/ altına video ya da görsel koyduğunda bu satırı aç
+hero: '/media/sayac.mp4'
+heroPoster: '/media/sayac-poster.webp'
+heroAlt: 'Dikiş makinesine takılı 7 inç ekranda operatörün operasyon listesinden seçim yapması'
 architecture:
   - { layer: 'SAHA', title: 'Dikiş makinesi', sub: 'Darbe çıkışı' }
   - { layer: 'DONANIM', title: 'Optokuplör', sub: 'Galvanik izolasyon' }
