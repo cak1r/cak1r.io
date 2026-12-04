@@ -1,25 +1,66 @@
+/* Renk tokenları. Koyu tema varsayılan; açık tema [data-theme='light'] ile gelir.
+   Bileşenlerde sabit renk yazma, buradaki tokenları kullan. */
 :root {
-  --bg: #0b0e11;
-  --panel: #0e1216;
-  --card: #12171c;
-  --line: #1f2830;
-  --line-2: #2a3540;
-  --line-3: #3a4753;
-  --text: #e6edf3;
-  --muted: #a9b4bf;
-  --dim: #8b98a5;
-  --faint: #5c6b78;
-  --accent: #35d4a4;
-  --amber: #f5a524;
+  --bg: #0c0d0e;
+  --panel: #111214;
+  --card: #151618;
+  --inset: #09090a;            /* konsol, kod blokları, PCB zemini */
+  --grid: #1d1f22;             /* osiloskop / grafik ızgarası */
+  --line: #24262a;
+  --line-2: #33363b;
+  --line-3: #44474d;
+  --text: #ecebe7;
+  --prose: #d2d1cc;            /* uzun okuma metni */
+  --muted: #b3b2ac;
+  --dim: #8f8f8a;
+  --faint: #82837f;
+  --accent: #a6e05a;           /* P1 fosfor yeşili */
+  --on-accent: #0c0d0e;        /* vurgu zemini üstündeki yazı */
+  --amber: #f5a524;            /* ikinci kanal */
+  --shadow: rgba(0, 0, 0, .6);
+  --accent-glow: color-mix(in srgb, var(--accent) 16%, var(--card));
+  --nav-bg: color-mix(in srgb, var(--bg) 85%, transparent);
+  /* Kod blokları (Shiki css-variables teması) */
+  --shiki-foreground: var(--text);
+  --shiki-background: var(--inset);
+  --shiki-token-keyword: var(--accent);
+  --shiki-token-constant: var(--amber);
+  --shiki-token-string: var(--amber);
+  --shiki-token-string-expression: var(--amber);
+  --shiki-token-comment: var(--dim);
+  --shiki-token-function: var(--text);
+  --shiki-token-parameter: var(--muted);
+  --shiki-token-punctuation: var(--dim);
+  --shiki-token-link: var(--accent);
   --sans: 'Inter Variable', system-ui, sans-serif;
   --display: 'Space Grotesk Variable', 'Inter Variable', sans-serif;
   --mono: 'JetBrains Mono Variable', ui-monospace, monospace;
   color-scheme: dark;
 }
+:root[data-theme='light'] {
+  --bg: #f6f5f1;
+  --panel: #efede7;
+  --card: #ffffff;
+  --inset: #f1efe9;
+  --grid: #e6e3dc;
+  --line: #e3e1da;
+  --line-2: #cfccc3;
+  --line-3: #b5b2a9;
+  --text: #16181b;
+  --prose: #2b2e32;
+  --muted: #3f4247;
+  --dim: #5c6066;
+  --faint: #676b70;
+  --accent: #3f7d14;
+  --on-accent: #ffffff;
+  --amber: #9a5b00;
+  --shadow: rgba(20, 20, 15, .14);
+  color-scheme: light;
+}
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
-body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body { margin: 0; background: var(--bg); color: var(--text); transition: background-color .25s, color .25s; font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 a { color: inherit; text-decoration: none; }
 a:hover { color: var(--accent); }
 img, svg, video { max-width: 100%; display: block; }
@@ -46,15 +87,15 @@ button { font: inherit; }
 .section-row { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end; }
 
 /* Controls */
-.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 10px; font-weight: 600; font-size: 16px; background: var(--accent); color: var(--bg); }
-.btn:hover { color: var(--bg); filter: brightness(1.08); }
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 10px; font-weight: 600; font-size: 16px; background: var(--accent); color: var(--on-accent); }
+.btn:hover { color: var(--on-accent); filter: brightness(1.08); }
 .btn-ghost { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 10px; font-size: 16px; border: 1px solid var(--line-2); }
 .pill { font-family: var(--mono); font-size: 13px; min-height: 36px; padding: 6px 14px; border-radius: 999px; cursor: pointer; border: 1px solid var(--line-2); background: transparent; color: var(--muted); }
-.pill[aria-pressed='true'] { border-color: var(--accent); background: var(--accent); color: var(--bg); }
+.pill[aria-pressed='true'] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
 .tag { font-family: var(--mono); font-size: 11.5px; color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
 .card { border: 1px solid var(--line); border-radius: 16px; background: var(--card); transition: transform .25s, border-color .25s; }
 a.card:hover, .card.hover:hover { transform: translateY(-4px); border-color: var(--accent); color: inherit; }
-.grid-bg { background-color: var(--panel); background-image: linear-gradient(#1c252d 1px, transparent 1px), linear-gradient(90deg, #1c252d 1px, transparent 1px); background-size: 24px 24px; }
+.grid-bg { background-color: var(--panel); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; }
 
 /* Motion */
 @keyframes blink { 50% { opacity: 0; } }
@@ -85,13 +126,13 @@ a.card:hover, .card.hover:hover { transform: translateY(-4px); border-color: var
 }
 
 /* Prose (notes & project pages) */
-.prose { font-size: 18px; line-height: 1.75; color: #c3ccd5; display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.prose { font-size: 18px; line-height: 1.75; color: var(--prose); display: flex; flex-direction: column; gap: 24px; min-width: 0; }
 .prose > * { margin: 0; }
 .prose h2 { margin-top: 16px; font-family: var(--display); font-size: 30px; line-height: 1.2; color: var(--text); }
 .prose h3 { font-family: var(--display); font-size: 22px; color: var(--text); }
 .prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .prose code { font-family: var(--mono); font-size: .88em; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; }
-.prose pre { border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; overflow-x: auto; font-size: 13.5px; line-height: 1.65; background: #080a0c !important; }
+.prose pre { border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; overflow-x: auto; font-size: 13.5px; line-height: 1.65; background: var(--inset) !important; }
 .prose pre code { background: none; border: 0; padding: 0; font-size: inherit; }
 .prose blockquote { border: 1px solid var(--line-2); border-radius: 12px; background: var(--card); padding: 16px 20px; font-size: 16px; color: var(--muted); }
 .prose ul, .prose ol { padding-left: 22px; }

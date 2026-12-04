@@ -42,7 +42,7 @@ const R = pinsRight.map(([l, on], i) => ({ label: pick(l, lang), on, delay: (i +
   .lead-line { width: 56px; height: 2px; background: var(--line-2); }
   .pad { width: 14px; height: 14px; border-radius: 3px; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
   li.off .pad { background: none; box-shadow: none; border: 2px dashed var(--amber); }
-  .chip { width: 260px; height: 360px; margin: 0 -2px; border: 1px solid var(--line-2); border-radius: 10px; background: linear-gradient(160deg, #182028, var(--panel)); display: flex; flex-direction: column; justify-content: space-between; padding: 22px; }
+  .chip { width: 260px; height: 360px; margin: 0 -2px; border: 1px solid var(--line-2); border-radius: 10px; background: linear-gradient(160deg, color-mix(in srgb, var(--line) 70%, var(--panel)), var(--panel)); display: flex; flex-direction: column; justify-content: space-between; padding: 22px; }
   .chip .stack { gap: 6px; }
   .pin1 { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--line-3); }
   .part { font-size: 11.5px; color: var(--faint); }

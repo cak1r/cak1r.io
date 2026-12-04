@@ -23,7 +23,7 @@ try {
 } catch {
   repos = [];
 }
-const langColor: Record<string, string> = { C: '#f5a524', 'C++': '#35d4a4', Python: '#4cc3ff', JavaScript: '#e8d44d', TypeScript: '#4c8dff', HTML: '#e5734a', Java: '#c98a4b', Dart: '#3ec6e0' };
+const langColor: Record<string, string> = { C: 'var(--amber)', 'C++': 'var(--accent)', Python: '#4cc3ff', JavaScript: '#e8d44d', TypeScript: '#4c8dff', HTML: '#e5734a', Java: '#c98a4b', Dart: '#3ec6e0' };
 const fmt = new Intl.DateTimeFormat(lang === 'tr' ? 'tr-TR' : 'en-US', { month: 'short', year: 'numeric' });
 ---
 {repos.length > 0 && (

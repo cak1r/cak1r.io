@@ -42,7 +42,28 @@ const altUrl = alt ? new URL(alt, Astro.site) : undefined;
   <meta property="og:description" content={desc} />
   <meta property="og:url" content={canonical} />
   <meta property="og:locale" content={lang === 'tr' ? 'tr_TR' : 'en_US'} />
-  <meta name="theme-color" content="#0B0E11" />
+  <meta name="theme-color" content="#0c0d0e" />
+  <script is:inline>
+    // Tema: kayıtlı tercih > sistem ayarı. Boyamadan önce çalışır, yanıp sönme olmaz.
+    (() => {
+      const root = document.documentElement;
+      const meta = document.querySelector('meta[name="theme-color"]');
+      const mq = matchMedia('(prefers-color-scheme: light)');
+      const saved = () => { try { return localStorage.getItem('theme'); } catch { return null; } };
+      const apply = (t) => {
+        root.dataset.theme = t;
+        meta && meta.setAttribute('content', t === 'light' ? '#f6f5f1' : '#0c0d0e');
+        document.dispatchEvent(new CustomEvent('themechange', { detail: t }));
+      };
+      window.__setTheme = (t) => {
+        try { localStorage.setItem('theme', t); } catch {}
+        apply(t);
+      };
+      const s = saved();
+      apply(s === 'light' || s === 'dark' ? s : mq.matches ? 'light' : 'dark');
+      mq.addEventListener('change', (e) => { const v = saved(); if (v !== 'light' && v !== 'dark') apply(e.matches ? 'light' : 'dark'); });
+    })();
+  </script>
 </head>
 <body>
   <a href="#main" class="sr-only">{lang === 'tr' ? 'İçeriğe geç' : 'Skip to content'}</a>

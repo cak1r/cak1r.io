@@ -9,7 +9,7 @@ export const ui = {
   tr: {
     'meta.title': 'Yusuf Çakırca — Gömülü Yazılım Mühendisi',
     'meta.desc': 'İstanbul’da gömülü yazılım mühendisi. ESP32 ve STM32 üzerinde firmware, PCB ve haberleşme katmanı; sahada çalışan cihazlar.',
-    'nav.projects': 'Projeler', 'nav.experience': 'Deneyim', 'nav.skills': 'Yetenekler', 'nav.notes': 'Notlar', 'nav.bench': 'Tezgahım', 'nav.contact': 'İletişim', 'nav.console': 'konsol',
+    'nav.projects': 'Projeler', 'nav.experience': 'Deneyim', 'nav.skills': 'Yetenekler', 'nav.notes': 'Notlar', 'nav.bench': 'Tezgahım', 'nav.contact': 'İletişim', 'nav.console': 'konsol', 'nav.theme': 'Açık / koyu tema',
     'hero.status': 'Yeni fırsatlara açık · İstanbul',
     'hero.title1': 'Register seviyesinden ', 'hero.title2': 'sahaya',
     'hero.lead': 'Ben Yusuf Çakırca, gömülü yazılım mühendisiyim. ESP32 ve STM32 üzerinde firmware, PCB ve haberleşme katmanını uçtan uca tasarlıyor; fabrikada, sahada gerçekten çalışan cihazlar üretiyorum.',
@@ -48,7 +48,7 @@ export const ui = {
   en: {
     'meta.title': 'Yusuf Çakırca — Embedded Software Engineer',
     'meta.desc': 'Embedded software engineer in Istanbul. Firmware, PCBs and the communication layer on ESP32 and STM32 — devices that run in the field.',
-    'nav.projects': 'Projects', 'nav.experience': 'Experience', 'nav.skills': 'Skills', 'nav.notes': 'Notes', 'nav.bench': 'My bench', 'nav.contact': 'Contact', 'nav.console': 'console',
+    'nav.projects': 'Projects', 'nav.experience': 'Experience', 'nav.skills': 'Skills', 'nav.notes': 'Notes', 'nav.bench': 'My bench', 'nav.contact': 'Contact', 'nav.console': 'console', 'nav.theme': 'Light / dark theme',
     'hero.status': 'Open to new roles · Istanbul',
     'hero.title1': 'From the register level ', 'hero.title2': 'to the field',
     'hero.lead': 'I’m Yusuf Çakırca, an embedded software engineer. I design firmware, PCBs and the communication layer end to end on ESP32 and STM32, and build devices that actually run on factory floors and in the field.',
