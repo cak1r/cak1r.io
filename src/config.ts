@@ -11,6 +11,7 @@ export const SITE = {
   // Beklenen biçim: { "uptime_s": 12345, "temp_c": 23.4, "ts": 1733040000 }
   // Boş bırakılırsa panel "yakında" durumunda görünür, sahte veri göstermez.
   labEndpoint: '',
-  // GitHub bölümünde gösterilmeyecek repolar
-  hiddenRepos: ['cak1r.io', 'git', 'git-github.com-user-repo'],
+  // GitHub bölümünde gösterilmeyecek repolar (büyük/küçük harf duyarsız)
+  // finalmobil, MobilApp, gps_now: eski okul projeleri
+  hiddenRepos: ['cak1r.io', 'git', 'git-github.com-user-repo', 'finalmobil', 'MobilApp', 'gps_now'],
 } as const;

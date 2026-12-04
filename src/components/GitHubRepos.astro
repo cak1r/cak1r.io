@@ -15,8 +15,9 @@ try {
   });
   if (res.ok) {
     const all = (await res.json()) as Repo[];
+    const hidden = new Set(SITE.hiddenRepos.map((n) => n.toLowerCase()));
     repos = all
-      .filter((r) => !r.fork && !r.private && !r.archived && !(SITE.hiddenRepos as readonly string[]).includes(r.name))
+      .filter((r) => !r.fork && !r.private && !r.archived && !hidden.has(r.name.toLowerCase()))
       .slice(0, 6);
   }
 } catch {
