@@ -11,8 +11,10 @@ const notes = defineCollection({
     date: z.coerce.date(),
     lang: z.enum(['tr', 'en']).default('tr'),
     tags: z.array(z.string()).default([]),
-    minutes: z.number().default(5),
-    toc: z.array(z.object({ id: z.string(), label: z.string() })).default([]),
+    minutes: z.number().optional(), // verilmezse metinden hesaplanır
+    toc: z.array(z.object({ id: z.string(), label: z.string() })).default([]), // eski alan; içindekiler artık ## başlıklardan otomatik çıkar
+    translation: z.string().optional(), // diğer dildeki notun id'si (dosya adı)
+    updated: z.coerce.date().optional(),
     draft: z.boolean().default(false),
   }),
 });
